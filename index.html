@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HK Breach Tabletop — CISSP War Room</title>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --panel: #121821;
+    --panel-2: #0f151d;
+    --line: #22303f;
+    --text: #d7e0ea;
+    --muted: #7d8b9c;
+    --accent: #00e0a4;
+    --red: #ff5d5d;
+    --amber: #ffb454;
+    --blue: #58b6ff;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 80px; }
+  header { border-bottom: 1px solid var(--line); padding: 40px 20px 24px; background: radial-gradient(1200px 400px at 20% -10%, rgba(0,224,164,.08), transparent), var(--bg); }
+  header .wrap { padding-bottom: 0; }
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  h1 { margin: 0; font-size: clamp(28px, 5vw, 44px); letter-spacing: -.02em; font-weight: 800; }
+  .sub { color: var(--muted); max-width: 720px; margin: 10px 0 0; font-size: 15px; }
+  .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .stat b { display: block; font-size: 26px; font-weight: 800; color: var(--accent); font-family: var(--mono); }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .stat.warn b { color: var(--red); }
+  .stat.amber b { color: var(--amber); }
+  h2 { font-size: 20px; letter-spacing: -.01em; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  h2 .tag { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: .15em; margin-right: 8px; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 760px; }
+  thead th { text-align: left; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--panel-2); padding: 10px 12px; border-bottom: 1px solid var(--line); position: sticky; top: 0; }
+  tbody td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: rgba(255,255,255,.02); }
+  td.org { font-weight: 700; white-space: nowrap; }
+  .pill { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .pill.id { color: var(--red); border-color: rgba(255,93,93,.4); }
+  .pill.health { color: var(--amber); border-color: rgba(255,180,84,.4); }
+  .pill.tbd { color: var(--muted); border-style: dashed; }
+  .note { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 16px; font-size: 13.5px; color: var(--muted); margin: 12px 0; }
+  .steps { counter-reset: step; display: grid; gap: 10px; margin: 12px 0; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 14px 52px; position: relative; }
+  .step::before { counter-increment: step; content: counter(step); position: absolute; left: 14px; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: rgba(0,224,164,.12); color: var(--accent); font-family: var(--mono); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .step b { display: block; font-size: 14.5px; }
+  .step span { color: var(--muted); font-size: 13px; }
+  footer { border-top: 1px solid var(--line); margin-top: 60px; padding: 24px 20px 60px; color: var(--muted); font-size: 12.5px; }
+  footer .wrap { padding-bottom: 0; }
+  code { font-family: var(--mono); font-size: .9em; background: var(--panel-2); padding: 1px 6px; border-radius: 5px; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">CISSP War Room · Hong Kong</p>
+    <h1>HK Breach Tabletop</h1>
+    <p class="sub">Mitigation war-gaming the real Hong Kong cybersecurity breaches of late Nov – early Dec 2026. One incident per session, run through triage → threat-model → detect/contain/eradicate/recover → regulatory obligations → hardening.</p>
+    <p class="meta">Last updated: 7 December 2026 · OSINT-derived exercise material · Not legal advice</p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat warn"><b>21</b><span>publicly named Nov 2026 incidents (PTS tracker count — more than Jan–Oct combined)</span></div>
+    <div class="stat"><b>122</b><span>PCPD breach notifications in Oct–29 Nov 2026 — 36% of the 339 total</span></div>
+    <div class="stat"><b>339</b><span>PCPD breach notifications by 29 Nov 2026 (+51% YoY)</span></div>
+    <div class="stat amber"><b>~49%</b><span>of notifications involved hacking</span></div>
+    <div class="stat"><b>30 Nov</b><span>gov't proposes mandatory breach notification + administrative fines</span></div>
+  </div>
+  <h2><span class="tag">01</span>This Week's Board — 30 Nov → 7 Dec 2026</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Org</th><th>Disclosed</th><th>Scale</th><th>Key exposure</th></tr></thead>
+      <tbody>
+        <tr><td class="org">Manulife HK</td><td>6 Dec</td><td>~68k clients + ~6.5k agents</td><td>Unauth access to doctor-facing form/medical-data app. Types TBD; no passwords.</td></tr>
+        <tr><td class="org">HK Baptist Hospital</td><td>6 Dec</td><td>~102 patients/staff</td><td>Website data: names, DOB, addresses, phones + 1 bank account no.</td></tr>
+        <tr><td class="org">Water Supplies Dept</td><td>5 Dec</td><td>~1,400 org users</td><td>e-Application System hacked; attacker used system's own email to phish.</td></tr>
+        <tr><td class="org">HKICPA</td><td>5 Dec</td><td>~110k</td><td><span class="pill id">HKID</span> names, addresses, phones, emails — accessed &amp; obtained.</td></tr>
+        <tr><td class="org">Sun Life HK</td><td>2 Dec</td><td>~110k customers</td><td><span class="pill health">health data</span> ~800 diagnosis/claims; some bank acct no.</td></tr>
+        <tr><td class="org">HK Adventist Hospital</td><td>1 Dec</td><td>1,244</td><td><span class="pill id">HKID + passport</span> DOB, patient no. eHealth link suspended.</td></tr>
+        <tr><td class="org">Social Career</td><td>1 Dec</td><td>unpublished</td><td>Volunteer platform: names, DOB, phones, emails, addresses.</td></tr>
+        <tr><td class="org">HK Shue Yan University</td><td>1 Dec</td><td>~700 users</td><td><span class="pill id">partial HKID</span> two attacks same day (WebSIMS + PG admissions).</td></tr>
+        <tr><td class="org">Quality HealthCare</td><td>30 Nov</td><td>~300k</td><td><span class="pill id">HKID</span> DOB, phone, medical record no. (no clinical data).</td></tr>
+        <tr><td class="org">Luk Fook</td><td>30 Nov</td><td>unconfirmed</td><td><span class="pill tbd">dark-web claim</span> customer records offered for sale; investigation open.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">Identity-document numbers (HKID / passport) are the red flag: they are <b>non-revocable</b> — a name, phone and email can be changed, an HKID cannot. Incidents marked <span class="pill id">HKID</span> carry lasting impersonation/fraud risk.</div>
+  <h2><span class="tag">02</span>The Same Surge — Just Outside the 7-Day Window</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Disclosed</th><th>Org</th><th>Scale</th><th>Key exposure</th></tr></thead>
+      <tbody>
+        <tr><td>29 Nov</td><td class="org">Prudential · FWD HK</td><td>TBA</td><td>Portal / online-platform unauth access; forensics ongoing.</td></tr>
+        <tr><td>28 Nov</td><td class="org">Construction Industry Council</td><td>~500k workers</td><td><span class="pill id">HKID</span> app server; names, DOB, gender, phone.</td></tr>
+        <tr><td>27 Nov</td><td class="org">Octopus</td><td>600k payee recs + 7.5k + 22k</td><td><span class="pill id">~700 ID docs</span> FPS payee records, merchant contacts.</td></tr>
+        <tr><td>27 Nov</td><td class="org">SmartPLAY (LCSD)</td><td>~90k old accounts</td><td>DOB, phone, address, gender, email. No HKID.</td></tr>
+        <tr><td>27 Nov</td><td class="org">Bupa HK</td><td>~7,252</td><td><span class="pill id">HKID</span> <span class="pill health">health info</span> via mobile app.</td></tr>
+        <tr><td>27 Nov</td><td class="org">AEON Credit Service</td><td>unpublished</td><td>Unauth system access; scope being assessed.</td></tr>
+        <tr><td>26 Nov</td><td class="org">24/7 Fitness</td><td>unpublished</td><td><span class="pill id">HKID</span> member photos, health declarations.</td></tr>
+        <tr><td>26 Nov</td><td class="org">HK Arts Festival</td><td>several thousand</td><td>Ticket-booker data via website intrusion.</td></tr>
+        <tr><td>25 Nov</td><td class="org">URBTIX (LCSD)</td><td>~1.3M users</td><td>Largest headcount; names/phones/emails (no HKID).</td></tr>
+        <tr><td>24 Nov</td><td class="org">Gleneagles Hospital</td><td>unpublished</td><td><span class="pill id">HKID</span> eHealth suspended → restored 30 Nov.</td></tr>
+        <tr><td>19 Nov</td><td class="org">OneDegree · Zurich HK</td><td>~110k / TBA</td><td><span class="pill id">HKID</span> some bank acct no. / platform unauth access.</td></tr>
+        <tr><td>16 Nov</td><td class="org">HKMU · EGL Tours</td><td>&gt;670k / TBA</td><td><span class="pill id">HKID</span> network intrusion / third-party supplier breach.</td></tr>
+        <tr><td>12 Nov</td><td class="org">SOGO · Chow Sang Sang</td><td>820k / TBA</td><td>Loyalty members / member + employee data.</td></tr>
+        <tr><td>3–10 Nov</td><td class="org">MoneySmart · Citybus · HKSTP</td><td>305k / 53k / 300</td><td>Records exposed / no leak found / contact data.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2><span class="tag">03</span>Tabletop Method</h2>
+  <p style="color:var(--muted);font-size:13.5px;">Every drill runs the same five phases — CISSP domains mapped to the HK operating reality.</p>
+  <div class="steps">
+    <div class="step"><b>Triage &amp; classification</b><span>CIA impact, data sensitivity (HKID vs contact data), headcount, blast radius.</span></div>
+    <div class="step"><b>Threat-vector hypothesis</b><span>MITRE ATT&amp;CK / CIS Controls lens — web app vuln, third-party supplier, cred stuffing, exposed DB?</span></div>
+    <div class="step"><b>Detect → Contain → Eradicate → Recover</b><span>War-room timeline at T+0, T+2h, T+24h, T+72h.</span></div>
+    <div class="step"><b>HK regulatory obligations</b><span>PDPO (Cap 486), PCPD notification, Police report, sector regulators (HKMA / IA / SFC / DH-eHealth), the new mandatory-notification + fines proposal.</span></div>
+    <div class="step"><b>Hardening &amp; lessons</b><span>Retention, encryption, MFA, segmentation, third-party risk — what should have been there.</span></div>
+  </div>
+  <h2><span class="tag">04</span>Session Log</h2>
+  <div class="note">No playbooks committed yet. First drill picks the victim — top candidates: <b>Octopus</b> (FPS blast radius + identity-doc copies) or <b>Construction Industry Council</b> (500k HKIDs, single app). Each completed drill lands in <code>playbooks/</code>.</div>
+</div>
+<footer>
+  <div class="wrap">
+    <p>Sources: PTS Managed Services HK breach tracker · The Bay (Macao) · RTHK · Sing Tao · The Standard · PCPD statements · HKCERT. Incident details are as publicly disclosed and may change as investigations progress.</p>
+    <p>This is a training artefact compiled from public reporting. It is not legal, regulatory or security advice, and it is not affiliated with any named organisation.</p>
+  </div>
+</footer>
+</body>
+</html>
