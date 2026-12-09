@@ -49,3 +49,14 @@
 |---|---|---|---|
 | 8 Dec | Senior Citizen Home Safety Association (長者安居協會, 「管家易」) | ~40,000 users | Name + telephone number. No HKID numbers. |
 | 4 Dec | HKMU (figure update) | ~670,000 potentially affected | PCPD's 4 Dec statement formalises the 16 Nov disclosure at ~670k, incl. HKID/passport numbers, addresses, student visa and emergency-contact data, financial-assistance records. |
+
+### eHealth suspension status (eHRO table, as at 9 Dec 2026)
+
+| Provider | Notified | Suspended | Resumed |
+|---|---|---|---|
+| Gleneagles Hospital Hong Kong | 23 Nov | 23 Nov | 30 Nov |
+| Quality HealthCare Medical Services | 30 Nov | 30 Nov | 3 Dec |
+| HK Adventist Hospital – Stubbs Road | 1 Dec | 1 Dec | **Until further notice** |
+| The Prince Philip Dental Hospital | 8 Dec | 8 Dec | **Until further notice** |
+| Senior Citizen Home Safety Association | 9 Dec | 9 Dec | **Until further notice** |
+| Hong Kong Baptist Hospital | 4 Dec | No suspension required after assessment | — |
