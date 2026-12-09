@@ -42,3 +42,10 @@
 | 16 Nov | HKMU · EGL Tours | >670k / TBA | **ID** network intrusion / third-party supplier breach. |
 | 12 Nov | SOGO · Chow Sang Sang | 820k / TBA | Loyalty members / member + employee data. |
 | 3–10 Nov | MoneySmart · Citybus · HKSTP | 305k / 53k / 300 | Records exposed / no leak found / contact data. |
+
+## Week 2 additions (8 Dec)
+
+| Disclosed | Org | Scale | Key exposure |
+|---|---|---|---|
+| 8 Dec | Senior Citizen Home Safety Association (長者安居協會, 「管家易」) | ~40,000 users | Name + telephone number. No HKID numbers. |
+| 4 Dec | HKMU (figure update) | ~670,000 potentially affected | PCPD's 4 Dec statement formalises the 16 Nov disclosure at ~670k, incl. HKID/passport numbers, addresses, student visa and emergency-contact data, financial-assistance records. |
