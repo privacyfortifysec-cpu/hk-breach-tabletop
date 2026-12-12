@@ -3,7 +3,7 @@
 > **機構名稱 (Entity)：** 宏利（Manulife (International) Limited）
 
 > **Type:** Tabletop exercise (live-triage drill — data classes still under assessment at disclosure)
-> **Incident:** Manulife HK — unauthorised access to a non-customer-facing application, identified 3 Dec 2026, PCPD notified 4 Dec 2026, disclosed 6 Dec 2026
+> **Incident:** Manulife HK — unauthorised access（未經授權存取） to a non-customer-facing application, identified 3 Dec 2026, PCPD notified 4 Dec 2026, disclosed 6 Dec 2026
 > **Scale:** 68,667 clients + 6,578 agents (~75,245 people) potentially affected (PCPD)
 > **Classification:** HIGH (medical-submission data via a trusted-third-party surface; scope still TBD)
 > **Authored:** 9 Dec 2026
@@ -13,7 +13,7 @@
 
 ## 0. Executive summary
 
-Manulife Hong Kong identified on **3 December 2026** unauthorised access to **an application not used directly by customers**. The application holds information on some clients and agents. Per the PCPD, the application was **primarily used by doctors to submit forms and medical data**, and the incident may affect **68,667 clients and 6,578 agents** — approximately **75,245 people**. The company was still confirming which data types were involved at the time of disclosure.
+Manulife Hong Kong identified on **3 December 2026** unauthorised access to **an application not used directly by customers**. The application holds **personal data（個人資料）** of some clients and agents. Per the PCPD, the application was **primarily used by doctors to submit forms and medical data**, and the incident may affect **68,667 clients and 6,578 agents** — approximately **75,245 people**. The company was still confirming which data types were involved at the time of disclosure.
 
 Manulife stated: **no passwords** were involved; the application is **not part of its core IT systems**; core services continue unaffected. It blocked the unauthorised access, suspended and shut down the application, and notified **law enforcement, privacy and regulatory authorities in both Hong Kong and Macau**. The PCPD received the notification on **4 December** and has opened a compliance review.
 
@@ -76,7 +76,7 @@ Manulife stated: **no passwords** were involved; the application is **not part o
 | H3 | **Third-party risk** / vendor compromise (app developer or medical-network integrator) | MEDIUM | Non-core apps are often vendor-built; supplier-breach pattern across the Nov surge | No supplier named |
 | H4 | **Credential stuffing** against doctor/agent logins | MEDIUM | High-volume access across many records | "No password data involved" argues against a credential dump |
 
-**Training takeaway:** H1 and H2 demand opposite containment. H1 → re-authenticate the *doctor population*. H2 → patch/rebuild the *application*. Until forensics converge, both must happen — exactly the resource tension in §3.
+**Training takeaway:** H1 and H2 demand opposite containment（遏制／封鎖）. H1 → re-authenticate the *doctor population*. H2 → patch/rebuild the *application*. Until forensics converge, both must happen — exactly the resource tension in §3.
 
 ---
 
@@ -84,7 +84,7 @@ Manulife stated: **no passwords** were involved; the application is **not part o
 
 ### T+0 — Detection (3 Dec)
 - Unauthorised access identified on the doctor-facing submission app.
-- **Open unknowns:** data types, exfiltration vs access, entry point.
+- **Open unknowns:** data types, exfiltration（資料竊取） vs access, entry point.
 - **Decisions:** block external access; suspend the app; convene war room; notify PCPD (same day or next).
 
 ### T+0 → T+2h — Containment under uncertainty
@@ -94,7 +94,7 @@ Manulife stated: **no passwords** were involved; the application is **not part o
 - Provisional comms: "investigating; no passwords involved; core services unaffected."
 
 ### T+2h → T+24h — Scope & triage (PCPD notified 4 Dec)
-- **Digital forensics:** determine which records were reachable through the compromised surface.
+- **Digital forensics（數碼法理鑑證）:** determine which records were reachable through the compromised surface.
 - Classify the population: clients (68,667) · agents (6,578) · **doctors** (the submitters — a third, easily overlooked population).
 - If H1: map every submission made by the compromised account(s) — that defines the record set.
 - PCPD compliance review begins. **Flag the Macau nexus:** Macau-resident clients/agents trigger a separate regulator and a separate legal regime.
@@ -124,7 +124,7 @@ Manulife stated: **no passwords** were involved; the application is **not part o
 
 ### The trusted-third-party twist: doctors as data submitters
 - The application's *users* (doctors) are neither staff nor customers — they are external professionals acting as data-entry proxies for customers.
-- **Who owes the PDPO duty?** Manulife (the data user) — but *reach* to data subjects runs through doctors. Notification planning must consider whether doctors themselves (as account holders) are also affected parties.
+- **Who owes the PDPO duty?** Manulife (the data user（資料使用者）) — but *reach* to data subjects（資料當事人） runs through doctors. Notification planning must consider whether doctors themselves (as account holders) are also affected parties.
 - **Contractual layer:** doctor/medical-network agreements should carry security obligations — a breach here is partly a *third-party assurance* failure.
 - **Cross-border layer:** a single HK application can create two regulatory workstreams (Hong Kong + Macau). The disclosure clock and content may differ per jurisdiction.
 
@@ -134,19 +134,19 @@ Manulife stated: **no passwords** were involved; the application is **not part o
 
 ### 5.1 Trusted-third-party surface security (the core lesson)
 - Doctor- and agent-facing systems need the **same** IAM rigour as customer-facing ones — they often get less, because they're treated as "internal tools."
-- Enforce MFA on every doctor/agent account; no exceptions for external partners.
+- Enforce MFA（多重身份認證） on every doctor/agent account; no exceptions for external partners.
 - Per-account submission audit trails — so a compromised account's record set is instantly scoped.
 
 ### 5.2 Medical-data handling
-- Health data in transit and at rest: encrypt, restrict to need-to-know, and never co-locate with marketing/CRM data.
+- Health data（健康資料） in transit and at rest: encrypt, restrict to need-to-know, and never co-locate with marketing/CRM data.
 - Tokenize where the business process allows; minimise what a doctor's submission *retains* after underwriting.
 
 ### 5.3 Application & vendor governance
-- Non-core apps are usually vendor-built — extend supplier assurance to **every** internet-facing app, not just core systems.
+- Non-core apps are usually vendor-built — extend supplier assurance（供應商保證） to **every** internet-facing app, not just core systems.
 - Secure SDLC + authz testing (IDOR/BOLA) on the submission app; patch cadence owned by the vendor with contractual teeth.
 
 ### 5.4 Segmentation and shadow IT
-- "Not part of core infrastructure" cuts both ways: it limits blast radius (good) but may place the app outside core security monitoring (bad). Bring shadow-IT applications into the security perimeter.
+- "Not part of core infrastructure" cuts both ways: it limits blast radius（影響範圍） (good) but may place the app outside core security monitoring (bad). Bring shadow-IT applications into the security perimeter.
 
 ### 5.5 Detection & response
 - Volume anomaly alerting on submission read paths (~75k records is loud).
@@ -192,6 +192,34 @@ Manulife stated: **no passwords** were involved; the application is **not part o
 
 ---
 
-### 中英詞彙 Glossary
+## 詞彙對照及釋義
 
-本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。
+| 英文術語 | 中文 | 信心分 | 來源 | 定義 |
+|---|---|---|---|---|
+| personal data | 個人資料 | L5 | 《個人資料（私隱）條例》第2條 | 可直接或間接辨識在世人士身分的資料。 |
+| data subject | 資料當事人 | L5 | 《個人資料（私隱）條例》 | 個人資料所關乎的當事人。 |
+| data user | 資料使用者 | L5 | 《個人資料（私隱）條例》 | 控制個人資料收集、持有、處理或使用的人。 |
+| unauthorised access | 未經授權存取 | L4 | 政府新聞公報用語 | 未獲授權而進入或查閱系統或資料。 |
+| access | 存取／查閱 | L4 | 業界通用 | 進入並讀取資料，但不必然取走資料。 |
+| exposure | 暴露風險／可能外洩 | L4 | PCPD 用語（「可能外洩」） | 資料處於可能被未獲授權者接觸的狀態。 |
+| exfiltration | 資料竊取 | L4 | 業界通用 | 資料被未獲授權者實際取走。 |
+| health data | 健康資料 | L5 | PCPD 用語 | — |
+| encryption | 加密 | L4 | 業界通用 | 以密碼演算法將資料轉換為不可讀形式。 |
+| tokenization | 代碼化 | L4 | 支付業界通用 | 以無意義代碼取代敏感資料，使原值不可還原。 |
+| multi-factor authentication (MFA) | 多重身份認證 | L5 | 數字政策辦公室（「智方便」） | 要求兩種或以上驗證因素的認證機制。 |
+| privileged access management (PAM) | 特權存取管理 | L4 | 業界通用 | 管理及監控特權帳戶存取的機制。 |
+| least privilege | 最小權限 | L4 | 業界通用 | 僅授予完成職務所需的最小權限。 |
+| network segmentation | 網絡分隔 | L4 | 業界通用 | 將網絡劃分為多個區段以限制橫向移動。 |
+| third-party risk | 第三方風險 | L3 | 自撰 | 因外判商或合作夥伴而產生的安全風險。 |
+| supplier assurance | 供應商保證 | L3 | 自撰 | 確保供應商符合安全標準的管理措施。 |
+| incident response | 事故應變 | L3 | 自撰 | 對安全事故的準備、偵測、應對與復原流程。 |
+| containment | 遏制／封鎖 | L3 | 自撰 | 隔離事故，阻止其進一步擴散。 |
+| eradication | 根除 | L3 | 自撰 | 移除事故成因及殘留。 |
+| recovery | 復原 | L3 | 自撰 | 恢復受影響系統並驗證其完整性。 |
+| threat vector / attack vector | 威脅途徑／攻擊途徑 | L3 | 自撰 | 攻擊者用以入侵系統的路徑或方法。 |
+| blast radius | 影響範圍 | L3 | 自撰 | 單一事故所能波及的系統與資料範圍。 |
+| digital forensics | 數碼法理鑑證 | L5 | 香港警務處 | 以科學方法檢驗數碼證據，以供調查及呈堂之用。 |
+
+---
+
+完整中英對照及定義見 [glossary.md](../glossary.md)。
