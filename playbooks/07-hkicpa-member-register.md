@@ -1,5 +1,7 @@
 # Playbook 07 — HKICPA · Member Register Breach
 
+> **機構名稱 (Entity)：** 香港會計師公會（Hong Kong Institute of Certified Public Accountants）
+
 > **Type:** Tabletop exercise (post-incident war-gaming)
 > **Incident:** Hong Kong Institute of Certified Public Accountants — became aware 4 Dec 2026, public notice 5 Dec 2026
 > **Scale:** ~110,000 current and former members and student members
@@ -184,3 +186,9 @@ The data involved: **names, identity document numbers, correspondence addresses,
 - PCPD statements; PTS Managed Services — "Hong Kong Data Breaches 2026: The Latest Incidents, Tracked"
 
 *This document is a training artefact compiled from public reporting. Not legal, regulatory or security advice. Not affiliated with the Hong Kong Institute of Certified Public Accountants.*
+
+---
+
+### 中英詞彙 Glossary
+
+本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。

@@ -1,5 +1,7 @@
 # Playbook 04 — Water Supplies Department · e-Application System Breach
 
+> **機構名稱 (Entity)：** 水務署（Water Supplies Department）
+
 > **Type:** Tabletop exercise (post-incident war-gaming)
 > **Incident:** WSD e-Application System — incident learnt on the evening of 3 Dec 2026, disclosed 5 Dec 2026
 > **Scale:** ~1,400 company/organisation system users (no individual users, no identity-document data)
@@ -184,3 +186,9 @@ WSD immediately cut the system's and its related servers' external connections, 
 - PTS Managed Services — "Hong Kong Data Breaches 2026: The Latest Incidents, Tracked"
 
 *This document is a training artefact compiled from public reporting. Not legal, regulatory or security advice. Not affiliated with the Water Supplies Department.*
+
+---
+
+### 中英詞彙 Glossary
+
+本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。

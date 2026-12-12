@@ -1,5 +1,7 @@
 # Playbook 03 — Quality HealthCare Medical Services · Database Unauthorised Access
 
+> **機構名稱 (Entity)：** 卓健醫療（Quality HealthCare Medical Services）
+
 > **Type:** Tabletop exercise (post-incident war-gaming)
 > **Incident:** Quality HealthCare Medical Services (QHMS) — unauthorised access to a personal-information database; PCPD notified 26 Nov 2026, public disclosure 30 Nov 2026
 > **Scale:** ~300,000 people (PCPD preliminary)
@@ -202,3 +204,9 @@ Two lessons:
 - PTS Managed Services — "Hong Kong Data Breaches 2026: The Latest Incidents, Tracked"
 
 *This document is a training artefact compiled from public reporting. Not legal, regulatory or security advice. Not affiliated with Quality HealthCare Medical Services.*
+
+---
+
+### 中英詞彙 Glossary
+
+本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。

@@ -1,5 +1,7 @@
 # Playbook 10 — Social Career · Volunteer Platform Server Intrusion
 
+> **機構名稱 (Entity)：** 社職（Social Career）
+
 > **Type:** Tabletop exercise (post-incident war-gaming, live-triage drill)
 > **Incident:** Social Career (社職) — abnormal network activity on servers, detected 30 Nov 2026, disclosed 1 Dec 2026
 > **Scale:** affected headcount **unpublished**; platform serves 160,000+ volunteers and 1,900+ partner organisations
@@ -188,3 +190,9 @@ As a precaution the platform **suspended the affected servers** to protect users
 - PTS Managed Services — "Hong Kong Data Breaches 2026: The Latest Incidents, Tracked"
 
 *This document is a training artefact compiled from public reporting. Not legal, regulatory or security advice. Not affiliated with Social Career.*
+
+---
+
+### 中英詞彙 Glossary
+
+本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。

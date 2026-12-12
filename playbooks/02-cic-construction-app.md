@@ -1,5 +1,7 @@
 # Playbook 02 — Construction Industry Council · CIC APP Server Breach
 
+> **機構名稱 (Entity)：** 建造業議會（Construction Industry Council）
+
 > **Type:** Tabletop exercise (post-incident war-gaming)
 > **Incident:** CIC APP server unauthorised access — detected 27 Nov 2026, disclosed 28 Nov 2026
 > **Scale:** ~500,000 registered construction workers (preliminary) — roughly 85% of the registered workforce
@@ -179,3 +181,9 @@ The app was suspended and the incident reported to the Police.
 - PCPD statements; PTS Managed Services — "Hong Kong Data Breaches 2026: The Latest Incidents, Tracked"
 
 *This document is a training artefact compiled from public reporting. Not legal, regulatory or security advice. Not affiliated with the Construction Industry Council.*
+
+---
+
+### 中英詞彙 Glossary
+
+本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。

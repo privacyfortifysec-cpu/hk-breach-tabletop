@@ -1,5 +1,7 @@
 # Playbook 06 — Manulife Hong Kong · Doctor-Facing Application Breach
 
+> **機構名稱 (Entity)：** 宏利（Manulife (International) Limited）
+
 > **Type:** Tabletop exercise (live-triage drill — data classes still under assessment at disclosure)
 > **Incident:** Manulife HK — unauthorised access to a non-customer-facing application, identified 3 Dec 2026, PCPD notified 4 Dec 2026, disclosed 6 Dec 2026
 > **Scale:** 68,667 clients + 6,578 agents (~75,245 people) potentially affected (PCPD)
@@ -187,3 +189,9 @@ Manulife stated: **no passwords** were involved; the application is **not part o
 - PTS Managed Services — "Hong Kong Data Breaches 2026: The Latest Incidents, Tracked"
 
 *This document is a training artefact compiled from public reporting. Not legal, regulatory or security advice. Not affiliated with Manulife (International) Limited.*
+
+---
+
+### 中英詞彙 Glossary
+
+本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。

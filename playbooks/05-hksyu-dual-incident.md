@@ -1,5 +1,7 @@
 # Playbook 05 — Hong Kong Shue Yan University · Dual-System Intrusion
 
+> **機構名稱 (Entity)：** 香港樹仁大學（Hong Kong Shue Yan University）
+
 > **Type:** Tabletop exercise (post-incident war-gaming)
 > **Incident:** HKSYU — two systems attacked, both discovered 30 Nov 2026, publicly reported 1 Dec 2026
 > **Scale:** >700 users total (WebSIMS: 227 accounts with passwords changed + data exposed; PG admissions: 490 users)
@@ -184,3 +186,9 @@ The university reported the matter publicly on **1 December**.
 - PTS Managed Services — "Hong Kong Data Breaches 2026: The Latest Incidents, Tracked"
 
 *This document is a training artefact compiled from public reporting. Not legal, regulatory or security advice. Not affiliated with Hong Kong Shue Yan University.*
+
+---
+
+### 中英詞彙 Glossary
+
+本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。

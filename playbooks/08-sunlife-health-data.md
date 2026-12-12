@@ -1,5 +1,7 @@
 # Playbook 08 — Sun Life Hong Kong · Health-Data System Access
 
+> **機構名稱 (Entity)：** 香港永明金融（Sun Life Hong Kong）
+
 > **Type:** Tabletop exercise (post-incident war-gaming)
 > **Incident:** Sun Life Hong Kong — unauthorised access to a life & health system; identified 30 Nov 2026, PCPD notified 1 Dec 2026, publicly reported by 3 Dec 2026
 > **Scale:** ~110,000 customers (PCPD preliminary), incl. ~800 with health data
@@ -185,3 +187,9 @@ No identity-card numbers appear in any published tier. Sun Life said it containe
 - PTS Managed Services — "Hong Kong Data Breaches 2026: The Latest Incidents, Tracked"
 
 *This document is a training artefact compiled from public reporting. Not legal, regulatory or security advice. Not affiliated with Sun Life Hong Kong.*
+
+---
+
+### 中英詞彙 Glossary
+
+本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。

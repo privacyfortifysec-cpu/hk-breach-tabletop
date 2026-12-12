@@ -1,5 +1,7 @@
 # Playbook 09 — Hong Kong Adventist Hospital · Web Portal Exposure + Prolonged eHealth Suspension
 
+> **機構名稱 (Entity)：** 香港港安醫院—司徒拔道（Hong Kong Adventist Hospital, Stubbs Road）
+
 > **Type:** Tabletop exercise (post-incident war-gaming, live-status drill)
 > **Incident:** HK Adventist Hospital – Stubbs Road — unusual network activity on external web portal, detected 18 Nov 2026, disclosed 1 Dec 2026
 > **Scale:** 1,244 patients and other individuals
@@ -203,3 +205,9 @@ The **Health Bureau suspended the hospital's eHealth connection on 1 December** 
 - PTS Managed Services — "Hong Kong Data Breaches 2026: The Latest Incidents, Tracked"
 
 *This document is a training artefact compiled from public reporting. Not legal, regulatory or security advice. Not affiliated with Hong Kong Adventist Hospital – Stubbs Road.*
+
+---
+
+### 中英詞彙 Glossary
+
+本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。

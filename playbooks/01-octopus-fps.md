@@ -1,5 +1,7 @@
 # Playbook 01 — Octopus Cards Limited · FPS Payee Records Breach
 
+> **機構名稱 (Entity)：** 八達通卡有限公司（Octopus Cards Limited）
+
 > **Type:** Tabletop exercise (post-incident war-gaming)
 > **Incident:** Octopus Cards Limited cyberattack — detected 27 Nov 2026, expanded disclosure 2 Dec 2026
 > **Scale:** ~600,000 FPS payee records · ~7,500 customers · ~22,000 merchants · ~700 identity-document copies
@@ -179,3 +181,9 @@ Octopus stated no bank account numbers, credit card information, login details, 
 - PTS Managed Services — "Hong Kong Data Breaches 2026: The Latest Incidents, Tracked"
 
 *This document is a training artefact compiled from public reporting. Not legal, regulatory or security advice. Not affiliated with Octopus Cards Limited.*
+
+---
+
+### 中英詞彙 Glossary
+
+本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。
