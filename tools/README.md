@@ -34,6 +34,8 @@ so a file may contain any number of them — the master glossary has six.
    the emphasis (`**personal data（個人資料）**`) rather than after it. Cosmetic.
 2. **Form-matching limits** — handled: plurals, hyphen/space, stems, `(ABC)` abbreviations.
    Not handled: irregular plurals, inflected verbs that the suffix list misses.
+   **Observed:** `diagnosis` → `diagnoses` defeated the matcher in the Drill 06 pre-check
+   (2026-12-12). Fold into the next tooling pass; workaround is to drop the term or edit the text.
 
 ## Change log
 
