@@ -19,24 +19,27 @@ LEVELS = ("L5", "L4", "L3", "L2", "L1")
 COLUMNS = ("英文術語", "中文", "信心分", "來源", "定義")
 
 
-def parse_table(text):
-    """Return (rows, has_table). rows: list of dicts."""
-    if START not in text or END not in text:
-        return [], False
-    block = text[text.index(START):text.index(END)]
-    rows = []
-    for line in block.splitlines():
-        s = line.strip()
-        if not s.startswith("|"):
-            continue
-        cells = [c.strip() for c in s.strip("|").split("|")]
-        if len(cells) < 5:
-            continue
-        if cells[0] in COLUMNS or set(cells[0]) <= set("-: "):
-            continue
-        rows.append(dict(term=cells[0], zh=cells[1], level=cells[2],
-                         source=cells[3], defn=cells[4]))
-    return rows, True
+def parse_tables(text):
+    """Return (rows, found). Scans EVERY five-column table in the file, so the
+    master glossary (six section tables) verifies the same way a playbook does."""
+    rows, found = [], False
+    lines = text.split("\n")
+    i = 0
+    while i < len(lines):
+        st = lines[i].strip()
+        if st.startswith("|"):
+            cells = [c.strip() for c in st.strip("|").split("|")]
+            if len(cells) >= 5 and cells[0] in ("英文", "英文術語") and "信心分" in cells:
+                found = True
+                i += 1
+                while i < len(lines) and lines[i].strip().startswith("|"):
+                    v = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                    if not (set("".join(v)) <= set("-: ")) and len(v) >= 5:
+                        rows.append(dict(term=v[0], zh=v[1], level=v[2], source=v[3], defn=v[4]))
+                    i += 1
+                continue
+        i += 1
+    return rows, found
 
 
 def line_flags(lines):
@@ -109,7 +112,7 @@ def strip_insertions(text, insertions):
     return "\n".join(lines)
 
 
-def check_text(text, rows, has_table):
+def check_text(text, rows, has_table, orphan_check=True):
     errors, warnings = [], []
     if not has_table:
         return ["no gloss table found (markers missing)"], warnings
@@ -138,7 +141,7 @@ def check_text(text, rows, has_table):
                 got = find_gloss(line, m)
                 if got is not None and got != zh:
                     errors.append(f"{term}: inline gloss （{got}） != table （{zh}）")
-        if not seen:
+        if not seen and orphan_check:
             errors.append(f"{term}: orphan term — appears in no prose line")
     return errors, warnings
 
@@ -154,11 +157,11 @@ def main(argv):
     for raw in a.paths:
         p = Path(raw)
         text = p.read_text()
-        rows, has_table = parse_table(text)
+        rows, has_table = parse_tables(text)
 
         if a.cmd == "verify":
-            errs, warns = check_text(text, rows, has_table)
-            errs = [e for e in errs if "orphan" not in e and "inline gloss" not in e]
+            errs, warns = check_text(text, rows, has_table, orphan_check=False)
+            errs = [e for e in errs if "inline gloss" not in e]
         elif a.cmd == "check":
             errs, warns = check_text(text, rows, has_table)
         else:  # apply
