@@ -73,14 +73,14 @@ Manulife stated: **no passwords** were involved; the application is **not part o
 |----|-----------|-----------|-------|------------------|
 | H1 | **Compromised doctor account** (phished/stolen credential on a trusted submitter) | **MEDIUM-HIGH** | The app's users are doctors; one trusted account is a proxy for many records; "no passwords" ruled out password *exposure*, not account abuse | A single account would more likely yield a subset than ~75k records |
 | H2 | **Application-layer vulnerability** (broken authz / IDOR in the submission app) | **MEDIUM** | Broad exposure suggests system-level access, not one account | No application-vulnerability detail published |
-| H3 | **Third-party / vendor compromise** (app developer or medical-network integrator) | MEDIUM | Non-core apps are often vendor-built; supplier-breach pattern across the Nov surge | No supplier named |
+| H3 | **Third-party risk** / vendor compromise (app developer or medical-network integrator) | MEDIUM | Non-core apps are often vendor-built; supplier-breach pattern across the Nov surge | No supplier named |
 | H4 | **Credential stuffing** against doctor/agent logins | MEDIUM | High-volume access across many records | "No password data involved" argues against a credential dump |
 
 **Training takeaway:** H1 and H2 demand opposite containment. H1 → re-authenticate the *doctor population*. H2 → patch/rebuild the *application*. Until forensics converge, both must happen — exactly the resource tension in §3.
 
 ---
 
-## 3. Detect → Contain → Eradicate → Recover (run at T+0 with open scope)
+## 3. Incident response: Detect → Contain → Eradicate → Recover (run at T+0 with open scope)
 
 ### T+0 — Detection (3 Dec)
 - Unauthorised access identified on the doctor-facing submission app.
@@ -94,7 +94,7 @@ Manulife stated: **no passwords** were involved; the application is **not part o
 - Provisional comms: "investigating; no passwords involved; core services unaffected."
 
 ### T+2h → T+24h — Scope & triage (PCPD notified 4 Dec)
-- Forensics: determine which records were reachable through the compromised surface.
+- **Digital forensics:** determine which records were reachable through the compromised surface.
 - Classify the population: clients (68,667) · agents (6,578) · **doctors** (the submitters — a third, easily overlooked population).
 - If H1: map every submission made by the compromised account(s) — that defines the record set.
 - PCPD compliance review begins. **Flag the Macau nexus:** Macau-resident clients/agents trigger a separate regulator and a separate legal regime.
@@ -158,7 +158,7 @@ Manulife stated: **no passwords** were involved; the application is **not part o
 |---|---|
 | 1 — Security & Risk Mgmt | Insurer governance, cross-border obligations, breach comms |
 | 2 — Asset Security | Medical-data classification, retention |
-| 3 — Security Architecture | Segmentation, shadow-IT on-boarding |
+| 3 — Security Architecture | **Network segmentation**, shadow-IT on-boarding |
 | 4 — Comms & Network | External-access controls, mTLS for partners |
 | 5 — IAM | MFA for doctors/agents, PAM, least privilege |
 | 6 — Sec Assessment | Vendor assurance, application pentests |
