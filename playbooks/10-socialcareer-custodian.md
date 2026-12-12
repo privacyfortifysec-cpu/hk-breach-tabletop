@@ -13,13 +13,13 @@
 
 ## 0. Executive summary
 
-Social Career (社職) — a Hong Kong volunteer-matching platform connecting **160,000+ volunteers** with **1,900+ non-profit organisations and social enterprises** — detected **abnormal network activity on its servers on 30 November 2026** and disclosed the incident on **1 December**. Per its statement, preliminary investigation found that **some personal data had been queried without authorisation**, potentially including **names, dates of birth, telephone numbers, email addresses and mailing addresses** — which fields apply depends on the individual account and record. **No credit-card data was involved.**
+Social Career (社職) — a Hong Kong volunteer-matching platform connecting **160,000+ volunteers** with **1,900+ non-profit organisations and social enterprises** — detected **abnormal network activity on its servers on 30 November 2026** and disclosed the incident on **1 December**. Per its statement, preliminary investigation found that **some personal data（個人資料） had been queried without authorisation**, potentially including **names, dates of birth, telephone numbers, email addresses and mailing addresses** — which fields apply depends on the individual account and record. **No credit-card data was involved.**
 
 As a precaution the platform **suspended the affected servers** to protect users' and **partner organisations'** data, began an in-depth investigation, and strengthened security measures. **The number of people affected has not been published**, and the platform was still verifying scope.
 
-**The defining complexity:** Social Career is a **third-party data custodian**. It holds volunteer data *on behalf of* 1,900 partner organisations — charities, NGOs, social enterprises. That raises the question none of the first nine drills touch: **who is the "data user" under PDPO, who notifies whom, and who owns the apology?** A breach on a shared platform may create obligations distributed across 1,900 resource-poor organisations, coordinated through a small platform team.
+**The defining complexity:** Social Career is a **third-party data custodian**. It holds volunteer data *on behalf of* 1,900 partner organisations — charities, NGOs, social enterprises. That raises the question none of the first nine drills touch: **who is the "data user（資料使用者）" under PDPO, who notifies whom, and who owns the apology?** A breach on a shared platform may create obligations distributed across 1,900 resource-poor organisations, coordinated through a small platform team.
 
-**Note the verb:** the statement says data was **queried/accessed without authorisation** (曾被未經授權查詢) — it does not confirm exfiltration. Like Adventist, this is an exposure-risk case, not a confirmed one.
+**Note the verb:** the statement says data was **queried/accessed without authorisation** (曾被未經授權查詢) — it does not confirm exfiltration（資料竊取）. Like Adventist, this is an exposure-risk case, not a confirmed one.
 
 ---
 
@@ -86,7 +86,7 @@ As a precaution the platform **suspended the affected servers** to protect users
 
 ### T+0 — Detection (30 Nov)
 - Abnormal network activity on servers detected. Declare incident; convene war room.
-- **Immediate unknowns:** affected headcount, whether partner data is in scope, access vs exfiltration.
+- **Immediate unknowns:** affected headcount, whether partner data is in scope, access（存取／查閱） vs exfiltration.
 - **Decisions:** suspend affected servers; notify regulators.
 
 ### T+0 → T+2h — Containment
@@ -96,7 +96,7 @@ As a precaution the platform **suspended the affected servers** to protect users
 - **First custodian decision:** notify the 1,900 partner organisations *now* (before scope is known), or *after* you know whether their data was touched?
 
 ### T+2h → T+24h — Scope & forensics
-- Map the blast radius: which datastores were reachable from the compromised servers?
+- Map the blast radius（影響範圍）: which datastores were reachable from the compromised servers?
 - Establish whether partner-organisation data was affected (the explicitly open question).
 - Begin the headcount assessment — on a 160k platform, the *potential* number dwarfs most other cases on this board.
 
@@ -123,7 +123,7 @@ As a precaution the platform **suspended the affected servers** to protect users
 
 ### The custodian twist: who is the "data user"?
 
-Under PDPO, Social Career is the **data user** for the volunteer data it holds directly, and may act as a **data processor** for the 1,900 partner organisations whose volunteers it matches — the distinction that determines who notifies whom and who owns the apology.
+Under PDPO, Social Career is the **data user** for the volunteer data it holds directly, and may act as a **data processor（資料處理者）** for the 1,900 partner organisations whose volunteers it matches — the distinction that determines who notifies whom and who owns the apology.
 - Under PDPO the **data user** is the entity that controls the collection, holding, processing or use of personal data. For volunteer data on Social Career's platform:
   - **Social Career** is clearly a data user for its own platform-registered volunteers.
   - Each of the **1,900 partner organisations** may *also* be a data user for *their* volunteers' data — holding independent PDPO duties for a breach on a system they do not control.
@@ -139,13 +139,13 @@ Under PDPO, Social Career is the **data user** for the volunteer data it holds d
 - Consider sector-shared security: a managed detection service funded across partner organisations, because no single NGO can afford enterprise security alone.
 
 ### 5.2 Baseline hygiene for resource-constrained platforms
-- Server hardening: patching, no exposed services, key-based remote access, MFA everywhere.
+- Server hardening: patching, no exposed services, key-based remote access, MFA（多重身份認證） everywhere.
 - Automated backups with tested restore — a suspended server should not mean data loss.
 - Web application firewall plus OWASP-Top-10-grade appsec on the matching platform.
 
 ### 5.3 Partner data segmentation
 - Segment partner data per organisation so one compromise doesn't spill all 1,900 at once.
-- Least privilege: a partner org should see only *its own* volunteers' data, never the whole platform.
+- Least privilege（最小權限）: a partner org should see only *its own* volunteers' data, never the whole platform.
 
 ### 5.4 Data retention (DPP2)
 - Volunteers come and go; years of stale volunteer profiles should not sit in a live, reachable store. Apply retention schedules and auto-purge.
@@ -195,6 +195,28 @@ Under PDPO, Social Career is the **data user** for the volunteer data it holds d
 
 ---
 
-### 中英詞彙 Glossary
+## 詞彙對照及釋義
 
-本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。
+| 英文術語 | 中文 | 信心分 | 來源 | 定義 |
+|---|---|---|---|---|
+| personal data | 個人資料 | L5 | 《個人資料（私隱）條例》第2條 | 可直接或間接辨識在世人士身分的資料。 |
+| data subject | 資料當事人 | L5 | 《個人資料（私隱）條例》 | 個人資料所關乎的當事人。 |
+| data user | 資料使用者 | L5 | 《個人資料（私隱）條例》 | 控制個人資料收集、持有、處理或使用的人。 |
+| data processor | 資料處理者 | L5 | 私隱專員公署《外判個人資料的處理予資料處理者》 | 代資料使用者處理資料、並不為本身目的而處理該資料的人。 |
+| access | 存取／查閱 | L4 | 業界通用 | 進入並讀取資料，但不必然取走資料。 |
+| exposure | 暴露風險／可能外洩 | L4 | PCPD 用語（「可能外洩」） | 資料處於可能被未獲授權者接觸的狀態。 |
+| exfiltration | 資料竊取 | L4 | 業界通用 | 資料被未獲授權者實際取走。 |
+| phishing | 網絡釣魚 | L4 | 業界通用（HKCERT 亦用） | 偽冒機構發出訊息，誘騙受害人提供資料或開啟惡意連結。 |
+| multi-factor authentication (MFA) | 多重身份認證 | L5 | 數字政策辦公室（「智方便」） | 要求兩種或以上驗證因素的認證機制。 |
+| least privilege | 最小權限 | L4 | 業界通用 | 僅授予完成職務所需的最小權限。 |
+| third-party risk | 第三方風險 | L3 | 自撰 | 因外判商或合作夥伴而產生的安全風險。 |
+| incident response | 事故應變 | L3 | 自撰 | 對安全事故的準備、偵測、應對與復原流程。 |
+| containment | 遏制／封鎖 | L3 | 自撰 | 隔離事故，阻止其進一步擴散。 |
+| eradication | 根除 | L3 | 自撰 | 移除事故成因及殘留。 |
+| recovery | 復原 | L3 | 自撰 | 恢復受影響系統並驗證其完整性。 |
+| threat vector / attack vector | 威脅途徑／攻擊途徑 | L3 | 自撰 | 攻擊者用以入侵系統的路徑或方法。 |
+| blast radius | 影響範圍 | L3 | 自撰 | 單一事故所能波及的系統與資料範圍。 |
+
+---
+
+完整中英對照及定義見 [glossary.md](../glossary.md)。
