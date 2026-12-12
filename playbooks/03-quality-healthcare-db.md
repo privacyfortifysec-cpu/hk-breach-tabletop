@@ -3,9 +3,9 @@
 > **機構名稱 (Entity)：** 卓健醫療（Quality HealthCare Medical Services）
 
 > **Type:** Tabletop exercise (post-incident war-gaming)
-> **Incident:** Quality HealthCare Medical Services (QHMS) — unauthorised access to a personal-information database; PCPD notified 26 Nov 2026, public disclosure 30 Nov 2026
+> **Incident:** Quality HealthCare Medical Services (QHMS) — unauthorised access（未經授權存取） to a personal-information database; PCPD notified 26 Nov 2026, public disclosure 30 Nov 2026
 > **Scale:** ~300,000 people (PCPD preliminary)
-> **Classification:** CRITICAL (mass HKID numbers + eHealth system-wide precautionary suspension)
+> **Classification:** CRITICAL (mass HKID（香港身份證） numbers + eHealth system-wide precautionary suspension)
 > **Authored:** 8 Dec 2026
 > **Status:** Exercise material only — not an official account of the incident
 
@@ -13,11 +13,11 @@
 
 ## 0. Executive summary
 
-Quality HealthCare Medical Services (QHMS) — a major private medical services group (clinics, diagnostics, health screening) — identified unauthorised access to **personal data** held in one of its databases. The Privacy Commissioner indicated on preliminary information that **~300,000 people may be affected**, with exposed data including **names, HKID numbers, dates of birth, telephone numbers, gender, medical record numbers, registration numbers and company numbers — but not health/clinical data**.
+Quality HealthCare Medical Services (QHMS) — a major private medical services group (clinics, diagnostics, health screening) — identified unauthorised access to **personal data（個人資料）** held in one of its databases. The Privacy Commissioner indicated on preliminary information that **~300,000 people may be affected**, with exposed data including **names, HKID numbers, dates of birth, telephone numbers, gender, medical record numbers（醫療紀錄號碼）, registration numbers and company numbers — but not health/clinical data**.
 
 QHMS blocked the unauthorised access and reset its server and database credentials. The **Department of Health** demanded a detailed report within four weeks. Critically, the **Health Bureau's Electronic Health Record Office (eHRO) suspended QHMS's connection to eHealth** — the territory-wide electronic health record sharing system — on 30 November, despite the affected database having **no direct connection to eHealth**. The connection was **restored on 3 December**, after QHMS submitted an investigation report including security assessments by independent cybersecurity experts.
 
-**The defining complexity:** this is a *sector-wide containment* scenario. The victim's own containment (credential reset, access blocking) is standard; the novel element is a **third-party regulator pulling access to shared national health infrastructure** as a precaution — and then deciding when to restore it. The regulator's published suspension table shows this is a **risk-based** test, not a blanket one (§4).
+**The defining complexity:** this is a *sector-wide containment（遏制／封鎖）* scenario. The victim's own containment (credential reset, access blocking) is standard; the novel element is a **third-party regulator pulling access to shared national health infrastructure** as a precaution — and then deciding when to restore it. The regulator's published suspension table shows this is a **risk-based** test, not a blanket one (§4).
 
 ---
 
@@ -76,7 +76,7 @@ QHMS blocked the unauthorised access and reset its server and database credentia
 | H3 | **Third-party / supplier compromise** (clinic-management vendor, health-screening partner) | MEDIUM | Pattern across the same HK surge; healthcare groups have large vendor ecosystems | No supplier named |
 | H4 | **Web-application vulnerability** in a patient-facing portal/app | LOW–MED | Consistent with data-at-scale extraction from a customer touchpoint | QHMS said "database," not "portal" |
 
-**Training takeaway:** H1 vs H2 diverge sharply on hardening. H1 points to infrastructure hygiene + segmentation; H2 points to IAM/PAM. The "credential reset" detail leans H2, but only forensics would converge it.
+**Training takeaway:** H1 vs H2 diverge sharply on hardening. H1 points to infrastructure hygiene + segmentation; H2 points to IAM/PAM（特權存取管理）. The "credential reset" detail leans H2, but only forensics would converge it.
 
 ---
 
@@ -84,7 +84,7 @@ QHMS blocked the unauthorised access and reset its server and database credentia
 
 ### Before 26 Nov — Detection
 - Unauthorised access identified in a personal-information database. Declare incident; convene war room.
-- Unknown: exfiltration vs access; actual affected headcount.
+- Unknown: exfiltration（資料竊取） vs access; actual affected headcount.
 - **Decision:** notify the PCPD. *(PCPD received the notification on 26 Nov.)*
 
 ### 26 → 30 Nov — Containment (victim-side)
@@ -125,7 +125,7 @@ QHMS blocked the unauthorised access and reset its server and database credentia
 
 ### The eHealth twist: containment by the regulator — and it's selective
 
-Under PDPO, Quality HealthCare is the **data user** owing notification and response duties to the **data subjects** whose records were exposed — a duty that exists independently of the eHealth suspension.
+Under PDPO, Quality HealthCare is the **data user（資料使用者）** owing notification and response duties to the **data subjects（資料當事人）** whose records were exposed — a duty that exists independently of the eHealth suspension.
 
 The eHRO's published suspension table makes the decision logic visible. This is the single best artefact in this drill, because it shows a **risk-based test**, not a reflexive one:
 
@@ -145,16 +145,16 @@ Two lessons:
 ## 5. Hardening & lessons
 
 ### 5.1 Healthcare data concentration
-- 300k records (HKIDs + medical record numbers) in one accessible database = unacceptable blast radius.
-- Segment clinical, administrative and billing data; least privilege per store.
+- 300k records (HKIDs + medical record numbers) in one accessible database = unacceptable blast radius（影響範圍）.
+- Segment clinical, administrative and billing data; least privilege（最小權限） per store.
 
 ### 5.2 Identity-document minimization
 - Is the full HKID required post-verification? Tokenize/hash where law permits.
 - Medical record numbers: treat as sensitive identifiers — encrypt, vault, restrict lookup to clinical need-to-know.
 
 ### 5.3 Database & infrastructure security
-- No publicly reachable databases; network segmentation + strict ingress rules.
-- Credential vaulting + MFA + PAM for DB admin accounts; no standing broad-read credentials.
+- No publicly reachable databases; network segmentation（網絡分隔） + strict ingress rules.
+- Credential vaulting + MFA（多重身份認證） + PAM for DB admin accounts; no standing broad-read credentials.
 - Database activity monitoring (DAM) + volume anomaly alerting (300k reads is loud).
 
 ### 5.4 eHealth-connection assurance (the restoration lever)
@@ -209,6 +209,36 @@ Two lessons:
 
 ---
 
-### 中英詞彙 Glossary
+## 詞彙對照及釋義
 
-本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。
+| 英文術語 | 中文 | 信心分 | 來源 | 定義 |
+|---|---|---|---|---|
+| personal data | 個人資料 | L5 | 《個人資料（私隱）條例》第2條 | 可直接或間接辨識在世人士身分的資料。 |
+| data subject | 資料當事人 | L5 | 《個人資料（私隱）條例》 | 個人資料所關乎的當事人。 |
+| data user | 資料使用者 | L5 | 《個人資料（私隱）條例》 | 控制個人資料收集、持有、處理或使用的人。 |
+| unauthorised access | 未經授權存取 | L4 | 政府新聞公報用語 | 未獲授權而進入或查閱系統或資料。 |
+| access | 存取／查閱 | L4 | 業界通用 | 進入並讀取資料，但不必然取走資料。 |
+| exposure | 暴露風險／可能外洩 | L4 | PCPD 用語（「可能外洩」） | 資料處於可能被未獲授權者接觸的狀態。 |
+| exfiltration | 資料竊取 | L4 | 業界通用 | 資料被未獲授權者實際取走。 |
+| HKID | 香港身份證 | L5 | 官方用語 | 香港身份證明文件。 |
+| medical record number | 醫療紀錄號碼 | L5 | PCPD 用語 | — |
+| health data | 健康資料 | L5 | PCPD 用語 | — |
+| encryption | 加密 | L4 | 業界通用 | 以密碼演算法將資料轉換為不可讀形式。 |
+| tokenization | 代碼化 | L4 | 支付業界通用 | 以無意義代碼取代敏感資料，使原值不可還原。 |
+| multi-factor authentication (MFA) | 多重身份認證 | L5 | 數字政策辦公室（「智方便」） | 要求兩種或以上驗證因素的認證機制。 |
+| privileged access management (PAM) | 特權存取管理 | L4 | 業界通用 | 管理及監控特權帳戶存取的機制。 |
+| least privilege | 最小權限 | L4 | 業界通用 | 僅授予完成職務所需的最小權限。 |
+| network segmentation | 網絡分隔 | L4 | 業界通用 | 將網絡劃分為多個區段以限制橫向移動。 |
+| supplier assurance | 供應商保證 | L3 | 自撰 | 確保供應商符合安全標準的管理措施。 |
+| third-party risk | 第三方風險 | L3 | 自撰 | 因外判商或合作夥伴而產生的安全風險。 |
+| incident response | 事故應變 | L3 | 自撰 | 對安全事故的準備、偵測、應對與復原流程。 |
+| containment | 遏制／封鎖 | L3 | 自撰 | 隔離事故，阻止其進一步擴散。 |
+| eradication | 根除 | L3 | 自撰 | 移除事故成因及殘留。 |
+| recovery | 復原 | L3 | 自撰 | 恢復受影響系統並驗證其完整性。 |
+| threat vector / attack vector | 威脅途徑／攻擊途徑 | L3 | 自撰 | 攻擊者用以入侵系統的路徑或方法。 |
+| blast radius | 影響範圍 | L3 | 自撰 | 單一事故所能波及的系統與資料範圍。 |
+| digital forensics | 數碼法理鑑證 | L5 | 香港警務處 | 以科學方法檢驗數碼證據，以供調查及呈堂之用。 |
+
+---
+
+完整中英對照及定義見 [glossary.md](../glossary.md)。

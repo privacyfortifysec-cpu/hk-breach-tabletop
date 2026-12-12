@@ -106,8 +106,11 @@ def apply_glosses(text, rows):
 
 
 def strip_insertions(text, insertions):
+    """Undo insertions in exact reverse application order. Sorting by column is
+    wrong: a later insertion earlier on the same line shifts the offsets recorded
+    for earlier ones, so removal must mirror insertion sequence, not position."""
     lines = text.split("\n")
-    for idx, col, length in sorted(insertions, reverse=True):
+    for idx, col, length in reversed(insertions):
         ln = lines[idx]
         lines[idx] = ln[:col] + ln[col + length:]
     return "\n".join(lines)

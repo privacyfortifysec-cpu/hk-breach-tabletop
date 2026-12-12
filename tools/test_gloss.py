@@ -126,5 +126,16 @@ with tempfile.TemporaryDirectory() as d:
     rc, out = run("check", p)
     case("abbreviation form matches (BEC alone)", "orphan" not in out, out)
 
+with tempfile.TemporaryDirectory() as d:
+    # two terms on ONE line: later insertion sits left of the first one -> offsets shift
+    t = ("<!-- gloss-table:start -->\n| 英文術語 | 中文 | 信心分 | 來源 | 定義 |\n|---|---|---|---|---|\n"
+         "| data user | 資料使用者 | L5 | 條例 | 控制資料的人 |\n"
+         "| data subject | 資料當事人 | L5 | 條例 | 資料所關乎的人 |\n"
+         "<!-- gloss-table:end -->\n")
+    body = "# Playbook 99\n\nThe data user owes duties to data subjects whose records leaked.\n"
+    p = make(d, table=t, body=body)
+    rc, out = run("apply", p)
+    case("two insertions on one line stay additive", rc == 0 and "inserted 2" in out, out)
+
 print(f"\n{PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)
