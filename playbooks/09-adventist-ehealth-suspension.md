@@ -13,7 +13,7 @@
 
 ## 0. Executive summary
 
-Hong Kong Adventist Hospital – Stubbs Road (HKAH-SR) detected **unusual network activity on its external web portal on 18 November 2026** and announced the incident on **1 December**. Per the Department of Health's statement, an initial investigation showed an **unauthorised programme attempted to bypass the external portal's intended access control mechanism**, potentially exposing personal data.
+Hong Kong Adventist Hospital – Stubbs Road (HKAH-SR) detected **unusual network activity on its external web portal on 18 November 2026** and announced the incident on **1 December**. Per the Department of Health's statement, an initial investigation showed an **unauthorised access** attempt — an unauthorised programme attempted to bypass the external portal's intended access control mechanism, potentially exposing personal data.
 
 Potentially affected data — self-service **pre-admission registration** details of **1,244 patients and other individuals**: ward and bed, name, patient number, gender, attending doctor's name, payment method, **Hong Kong Identity Card number, passport number**, date of birth, and remarks. The hospital stated **no clinical records, diagnostic reports, treatment notes, credit-card details or payment details** were involved, and clinical services run normally. It reported the incident to the PCPD and the Police.
 
@@ -55,7 +55,7 @@ The **Health Bureau suspended the hospital's eHealth connection on 1 December** 
 
 | Data class | Scale | Revocable? | Risk |
 |---|---|---|---|
-| HKID numbers | 1,244 | **No** | Identity theft, account takeover |
+| Identity document numbers (HKID) | 1,244 | **No** | Identity theft, account takeover |
 | **Passport numbers** | 1,244 | **No (practically)** | **Travel-identity fraud, document forgery, cross-border impersonation** |
 | Names + DOB | 1,244 | No | Identity-verification defeat; pairs with the document numbers |
 | Patient numbers | 1,244 | No | Record-lookup abuse, targeted medical phishing |
@@ -84,14 +84,14 @@ The **Health Bureau suspended the hospital's eHealth connection on 1 December** 
 |----|-----------|-----------|-------|------------------|
 | H1 | **Access-control bypass / web-application vulnerability** in the pre-admission portal (broken authz, IDOR, forced browsing, endpoint exposure) | **HIGH** | DH explicitly describes an attempt to bypass the portal's access-control mechanism | The specific flaw class is undisclosed |
 | H2 | **Credential-based access** (stolen/phished portal admin or service account) | MEDIUM | An authenticated account would reach the full registration store | DH frames it as bypassing control, not logging in legitimately |
-| H3 | **Third-party / vendor compromise** (portal developer or hosting provider) | MEDIUM | Hospital portals are commonly vendor-built and hosted | No supplier named |
+| H3 | **Third-party risk** / vendor compromise (portal developer or hosting provider) | MEDIUM | Hospital portals are commonly vendor-built and hosted | No supplier named |
 | H4 | **Exposed database / misconfigured storage** behind the portal | LOW–MED | Direct storage access would also yield bulk registration data | DH frames the vector as the portal's access control |
 
 **Training takeaway:** H1 is now formally supported — this is one of the few drills where the *mechanism class* is officially described. What remains unknown is the specific flaw. The 13-day gap (18 Nov → 1 Dec) means any assessment window must be scrutinised: what was known, when, and what triggered disclosure?
 
 ---
 
-## 3. Detect → Contain → Eradicate → Recover
+## 3. Incident response: Detect → Contain → Eradicate → Recover
 
 ### T+0 — Detection (18 Nov)
 - Unusual network activity detected on the external web portal.
@@ -134,7 +134,7 @@ The **Health Bureau suspended the hospital's eHealth connection on 1 December** 
 
 | Obligation | Applies? | Notes |
 |---|---|---|
-| **PDPO (Cap 486)** DPP1/DPP2/DPP4 | ✅ | Pre-admission data = personal data; security safeguard duty engaged |
+| **PDPO (Cap 486)** DPP1/DPP2/DPP4 | ✅ | Security safeguard duty owed to **data subjects**; the hospital is the **data user**; pre-admission data = personal data |
 | **PCPD breach notification** | ✅ Confirmed | Notified |
 | **Police report** | ✅ Confirmed | Cybercrime reporting |
 | **Department of Health** | ✅ Confirmed | Notified 1 Dec; DH "follows up" and requires an investigation report |
@@ -142,6 +142,8 @@ The **Health Bureau suspended the hospital's eHealth connection on 1 December** 
 | **Mandatory-notification + fines proposal** | ⚠️ Prospective | Future-state timelines |
 
 ### The travel-identity twist: passport numbers change the response
+
+Under PDPO the hospital is the **data user** owing duties to the **data subjects** whose pre-admission records were exposed — a duty unchanged by the loss of passport numbers, but whose harm profile is not.
 - HKID theft = domestic fraud risk. **Passport-number theft = cross-border identity risk**: document forgery, immigration impersonation, travel-booking fraud across jurisdictions.
 - The PDPO duty is unchanged, but the *harm profile* is not. The 1,244 should receive guidance that specifically addresses passport-related fraud — not generic "monitor your accounts" advice.
 - **Lesson:** when passport numbers are in scope, notification isn't "your data was exposed" — it's "your *travel identity* may be abused."
@@ -175,18 +177,18 @@ The **Health Bureau suspended the hospital's eHealth connection on 1 December** 
 |---|---|
 | 1 — Security & Risk Mgmt | Regulator relationship, comms under suspension |
 | 2 — Asset Security | Travel-identity classification, minimisation |
-| 3 — Security Architecture | Portal–eHealth isolation, segmentation |
+| 3 — Security Architecture | Portal–eHealth isolation, **network segmentation** |
 | 4 — Comms & Network | WAF, external-access controls |
 | 5 — IAM | MFA, PAM, least privilege |
 | 6 — Sec Assessment | Pentests, independent eHealth assurance |
-| 7 — Sec Ops | Sensitivity-weighted alerting, forensic readiness |
+| 7 — Sec Ops | Sensitivity-weighted alerting, **digital forensics** readiness |
 | 8 — SDLC | Portal hardening, tokenization |
 
 ---
 
 ## 6. Tabletop decision forks (for the next session)
 
-1. **The 18 Nov → 1 Dec gap:** unusual activity detected 18 Nov, public announcement and DH notification on 1 Dec. What happened in those 13 days, and is that window defensible for a hospital portal holding passport numbers?
+1. **The 18 Nov → 1 Dec gap:** unusual activity detected 18 Nov, public announcement and DH notification on 1 Dec. What happened in those 13 days, and is that window defensible for a hospital portal holding passport numbers? Note this is a **disclosure gap**, not **dwell time（潛伏時間）**: when the intruder first entered is unknown — detection on 18 Nov does not bound the intrusion.
 2. **Passport-number response:** how does notification for 1,244 people differ when *passport numbers* are in scope? Who do you tell them to contact — Immigration, Police, their bank, the travel-booking platforms?
 3. **Day nine:** what does the eHRO need that hasn't been produced? Walk the reconnection package from the regulator's chair.
 4. **Proving isolation:** how do you *demonstrate* "the web portal has no direct connection to eHealth" — and what would make that claim fail under scrutiny?
