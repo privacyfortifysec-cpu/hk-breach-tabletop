@@ -3,9 +3,9 @@
 > **機構名稱 (Entity)：** 香港永明金融（Sun Life Hong Kong）
 
 > **Type:** Tabletop exercise (post-incident war-gaming)
-> **Incident:** Sun Life Hong Kong — unauthorised access to a life & health system; identified 30 Nov 2026, PCPD notified 1 Dec 2026, publicly reported by 3 Dec 2026
-> **Scale:** ~110,000 customers (PCPD preliminary), incl. ~800 with health data
-> **Classification:** HIGH (known-category sensitivity — diagnoses + claim amounts on ~800 lives)
+> **Incident:** Sun Life Hong Kong — unauthorised access（未經授權存取） to a life & health system; identified 30 Nov 2026, PCPD notified 1 Dec 2026, publicly reported by 3 Dec 2026
+> **Scale:** ~110,000 customers (PCPD preliminary), incl. ~800 with health data（健康資料）
+> **Classification:** HIGH (known-category sensitivity — diagnoses + claim amounts（索償金額） on ~800 lives)
 > **Authored:** 9 Dec 2026
 > **Status:** Exercise material only — not an official account of the incident
 
@@ -13,10 +13,10 @@
 
 ## 0. Executive summary
 
-Sun Life Hong Kong identified on **30 November 2026** unauthorised access to **personal data** held in one of its systems, and notified the PCPD on **1 December**. The incident is **limited to its life and health business** — MPF accounts and clients are not affected. Per PCPD preliminary information, **~110,000 customers** may be affected, in three distinct tiers:
+Sun Life Hong Kong identified on **30 November 2026** unauthorised access to **personal data（個人資料）** held in one of its systems, and notified the PCPD on **1 December**. The incident is **limited to its life and health business** — MPF accounts and clients are not affected. Per PCPD preliminary information, **~110,000 customers** may be affected, in three distinct tiers:
 
 - **~27,000 customers and insurance advisers:** names, email addresses, telephone numbers.
-- **~800 customers:** **health data — diagnosis details, dates and claim amounts** — plus a small number of customers' home addresses and bank account numbers.
+- **~800 customers:** **health data — diagnosis（診斷資料） details, dates and claim amounts** — plus a small number of customers' home addresses and bank account numbers.
 - **The remainder (~82,000 by subtraction):** policy-level records including names, some policy details and insurance-broker details.
 
 No identity-card numbers appear in any published tier. Sun Life said it contained the incident and that services run as usual; the PCPD has opened an investigation and pressed the organisation to notify affected people promptly.
@@ -81,7 +81,7 @@ No identity-card numbers appear in any published tier. Sun Life said it containe
 | H3 | **Third-party risk** / vendor compromise (policy-admin platform, broker portal, health-claims processor) | MEDIUM | Insurers rely on vendor ecosystems; supplier-breach pattern across the Nov surge | No supplier named |
 | H4 | **Misconfigured data store / exposed database** | LOW–MED | Broad read access across tiers | "Contained" + normal services suggests contained access, not open exposure |
 
-**Training takeaway:** the tier structure is the forensic clue. If H1/H2, the attacker's *access path* determines which tier was touched. If H3, the vendor's scope is the blast radius. The key forensic question is **why the ~800 health records were reachable from the same system** as the policy records at all.
+**Training takeaway:** the tier structure is the forensic clue. If H1/H2, the attacker's *access path* determines which tier was touched. If H3, the vendor's scope is the blast radius（影響範圍）. The key forensic question is **why the ~800 health records were reachable from the same system** as the policy records at all.
 
 ---
 
@@ -124,7 +124,7 @@ No identity-card numbers appear in any published tier. Sun Life said it containe
 
 ### The tiered-notification twist: granularity under PDPO
 
-Under PDPO, Sun Life is the **data user** owing notification duties to the **data subjects** whose policy and health data was involved — a duty that varies by tier, which is the core of the notification-granularity problem.
+Under PDPO, Sun Life is the **data user（資料使用者）** owing notification duties to the **data subjects（資料當事人）** whose policy and health data was involved — a duty that varies by tier, which is the core of the notification-granularity problem.
 - PDPO does not prescribe *how granular* notification must be — but data-subject expectations differ sharply by tier.
 - The ~800 health-record holders deserve **specific** guidance: what a health-data breach means (medical-identity fraud, insurance-claims abuse), not a generic "monitor your accounts" email.
 - The small bank/address subset (T3b) may need **financial-fraud-specific** guidance and credit-monitoring coordination.
@@ -145,8 +145,8 @@ Under PDPO, Sun Life is the **data user** owing notification duties to the **dat
   - Health/claims data (T3) → a third, strictly gated store.
 
 ### 5.3 IAM & access
-- MFA + PAM for admin and service accounts; no standing broad-read credentials.
-- **Least privilege** and role-based access: an adviser should not read claims data; a claims processor should not read marketing and policy data.
+- MFA（多重身份認證） + PAM（特權存取管理） for admin and service accounts; no standing broad-read credentials.
+- **Least privilege（最小權限）** and role-based access: an adviser should not read claims data; a claims processor should not read marketing and policy data.
 
 ### 5.4 Supplier & vendor governance
 - Health-claims processors, broker portals, policy-admin platforms are all third-party surfaces. Extend supplier assurance with contractual security clauses and audit rights.
@@ -172,9 +172,9 @@ Under PDPO, Sun Life is the **data user** owing notification duties to the **dat
 ## 6. Tabletop decision forks (for the next session)
 
 1. **Tiered vs blanket notification:** four tailored notices (defensible, costly) or one aggregate (cheap, risks under-warning the ~800)? What trigger forces tiering?
-2. **Taken or merely accessible?** If forensics cannot confirm exfiltration, do you notify the ~800 as "potentially exposed" or "confirmed compromised"? What changes legally and reputationally?
+2. **Taken or merely accessible?** If forensics cannot confirm exfiltration（資料竊取）, do you notify the ~800 as "potentially exposed" or "confirmed compromised"? What changes legally and reputationally?
 3. **Health-data comms:** what do you actually tell the ~800? "Your diagnosis details may have been accessed" changes a person's week. Who signs it, in what tone?
-4. **The bank/address subset:** highest direct financial exposure, smallest number. Do they get escalated protection (fraud flags, credit monitoring)?
+4. **The bank/address subset:** highest direct financial exposure（暴露風險／可能外洩）, smallest number. Do they get escalated protection (fraud flags, credit monitoring)?
 5. **MPF segregation:** Sun Life asserted MPF is unaffected. What internal proof would you demand before making that claim publicly?
 6. **The insurers arc:** with Manulife, Sun Life, Prudential and FWD all hit in the same window, is there a sector-wide pattern worth IA coordination — or are these independent?
 
@@ -192,6 +192,32 @@ Under PDPO, Sun Life is the **data user** owing notification duties to the **dat
 
 ---
 
-### 中英詞彙 Glossary
+## 詞彙對照及釋義
 
-本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。
+| 英文術語 | 中文 | 信心分 | 來源 | 定義 |
+|---|---|---|---|---|
+| personal data | 個人資料 | L5 | 《個人資料（私隱）條例》第2條 | 可直接或間接辨識在世人士身分的資料。 |
+| data subject | 資料當事人 | L5 | 《個人資料（私隱）條例》 | 個人資料所關乎的當事人。 |
+| data user | 資料使用者 | L5 | 《個人資料（私隱）條例》 | 控制個人資料收集、持有、處理或使用的人。 |
+| unauthorised access | 未經授權存取 | L4 | 政府新聞公報用語 | 未獲授權而進入或查閱系統或資料。 |
+| access | 存取／查閱 | L4 | 業界通用 | 進入並讀取資料，但不必然取走資料。 |
+| exposure | 暴露風險／可能外洩 | L4 | PCPD 用語（「可能外洩」） | 資料處於可能被未獲授權者接觸的狀態。 |
+| exfiltration | 資料竊取 | L4 | 業界通用 | 資料被未獲授權者實際取走。 |
+| health data | 健康資料 | L5 | PCPD 用語 | — |
+| diagnosis | 診斷資料 | L4 | PCPD 用語 | — |
+| claim amount | 索償金額 | L4 | PCPD 用語 | — |
+| HKID | 香港身份證 | L5 | 官方用語 | 香港身份證明文件。 |
+| multi-factor authentication (MFA) | 多重身份認證 | L5 | 數字政策辦公室（「智方便」） | 要求兩種或以上驗證因素的認證機制。 |
+| privileged access management (PAM) | 特權存取管理 | L4 | 業界通用 | 管理及監控特權帳戶存取的機制。 |
+| least privilege | 最小權限 | L4 | 業界通用 | 僅授予完成職務所需的最小權限。 |
+| third-party risk | 第三方風險 | L3 | 自撰 | 因外判商或合作夥伴而產生的安全風險。 |
+| incident response | 事故應變 | L3 | 自撰 | 對安全事故的準備、偵測、應對與復原流程。 |
+| containment | 遏制／封鎖 | L3 | 自撰 | 隔離事故，阻止其進一步擴散。 |
+| eradication | 根除 | L3 | 自撰 | 移除事故成因及殘留。 |
+| recovery | 復原 | L3 | 自撰 | 恢復受影響系統並驗證其完整性。 |
+| threat vector / attack vector | 威脅途徑／攻擊途徑 | L3 | 自撰 | 攻擊者用以入侵系統的路徑或方法。 |
+| blast radius | 影響範圍 | L3 | 自撰 | 單一事故所能波及的系統與資料範圍。 |
+
+---
+
+完整中英對照及定義見 [glossary.md](../glossary.md)。
