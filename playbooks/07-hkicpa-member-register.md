@@ -31,9 +31,9 @@ The data involved: **names, identity document numbers, correspondence addresses,
 |---|------|-----------|--------|
 | 1 | Became aware of the incident 4 Dec 2026 | ✅ Confirmed | HKICPA notice |
 | 2 | Public notice issued 5 Dec 2026 | ✅ Confirmed | HKICPA notice |
-| 3 | Some systems maliciously breached by hackers | ✅ Confirmed | HKICPA notice |
+| 3 | Some systems subject to **unauthorised access** by hackers | ✅ Confirmed | HKICPA notice |
 | 4 | ~110,000 **current and former members and student members** (all three sub-populations) | ✅ Confirmed (prelim) | HKICPA notice |
-| 5 | Data: names, identity document numbers, correspondence addresses, telephone numbers, email addresses | ✅ Confirmed | HKICPA notice |
+| 5 | **Personal data**: names, identity document numbers, correspondence addresses, telephone numbers, email addresses | ✅ Confirmed | HKICPA notice |
 | 6 | Data **accessed and obtained** — exfiltration, not mere exposure | ✅ Confirmed (verbatim) | HKICPA notice |
 | 7 | Firewall + network monitoring strengthened; system and account passwords reset; full investigation + security assessment launched | ✅ Confirmed | HKICPA notice |
 | 8 | PCPD and AFRC notified; Police report made | ✅ Confirmed | HKICPA notice |
@@ -50,7 +50,7 @@ The data involved: **names, identity document numbers, correspondence addresses,
 |---|---|---|---|
 | Identity document numbers | ~110,000 | **No** | The decisive field — value depends on full vs partial (unknown) |
 | Names | ~110,000 | No | Largely public via the register already; pairs with ID + contact data |
-| Email addresses | ~110,000 | Yes | Direct phishing channel; BEC/CEO-fraud against firms |
+| Email addresses | ~110,000 | Yes | Direct phishing channel; **business email compromise (BEC)**/CEO-fraud against firms |
 | Correspondence addresses | ~110,000 | No | Physical-world fraud, fake correspondence |
 | Telephone numbers | ~110,000 | Partially | Vishing, smishing, pretexting |
 
@@ -113,7 +113,7 @@ The data involved: **names, identity document numbers, correspondence addresses,
 
 | Obligation | Applies? | Notes |
 |---|---|---|
-| **PDPO (Cap 486)** DPP1/DPP2/DPP4 | ✅ | Security safeguard duty; retention of former members' ID numbers is a live DPP2 question |
+| **PDPO (Cap 486)** DPP1/DPP2/DPP4 | ✅ | Security safeguard duty owed to **data subjects**; HKICPA is the **data user**; retention of former members' ID numbers is a live DPP2 question |
 | **PCPD breach notification** | ✅ Confirmed | Notified |
 | **Police report** | ✅ Confirmed | Made; Anti-Scam Helpline 18222 signposted to members |
 | **Accounting and Financial Reporting Council (AFRC)** | ✅ Confirmed | Independent regulator under the AFRC Ordinance (Cap. 588, formerly the Financial Reporting Council Ordinance) — notified |

@@ -84,17 +84,18 @@ def apply_glosses(text, rows):
     insertions = []
     for row in sorted(rows, key=lambda r: -len(r["term"])):
         term, zh = row["term"], row["zh"]
-        if "(" in term or "（" in term:
-            continue  # already carries an abbreviation; do not gloss inline
-        rx = term_regex(term)
+        rx_guard = term
+        if "(" in rx_guard and not ABBR_RE.match(rx_guard):
+            continue  # carries a non-abbreviation parenthetical; skip inline glossing
         for idx, (line, ok) in enumerate(flags):
             if not ok:
                 continue
-            m = rx.search(line)
-            if not m:
+            hit = earliest_match(line, term)
+            if not hit:
                 continue
+            m, _v = hit
             if find_gloss(line, m) is not None:
-                break  # already glossed somewhere; first occurrence handled
+                break
             ins = "（" + zh + "）"
             newline = line[:m.end()] + ins + line[m.end():]
             lines[idx] = newline
@@ -117,11 +118,35 @@ SUFFIXES = ("ation", "tion", "ing", "ed", "ment", "al")
 
 
 def flex_regex(text, prefix=False):
-    """Match a term allowing space/hyphen interchange (attack vector ~ attack-vector).
-    prefix=True drops the trailing boundary so stems match (eradicat ~ Eradicate)."""
+    """Space/hyphen interchange; optional plural suffix for whole terms.
+    prefix=True drops trailing boundary so stems match (eradicat ~ Eradicate)."""
     body = r"[\s\-]".join(re.escape(tok) for tok in re.split(r"[\s\-]", text))
-    tail = "" if prefix else r"(?![\w-])"
+    tail = "" if prefix else r"(?:e?s)?(?![\w-])"
     return re.compile(r"(?<![\w-])" + body + tail, re.I)
+
+
+ABBR_RE = re.compile(r"^(.*?)\s*\(([A-Z][A-Z0-9/]{1,12})\)$")
+
+
+def variants(term):
+    """Full term, plus base and bare abbreviation for 'thing (ABC)' entries."""
+    out = [term]
+    m = ABBR_RE.match(term)
+    if m:
+        for v in (m.group(1).strip(), m.group(2)):
+            if v and v not in out:
+                out.append(v)
+    return out
+
+
+def earliest_match(line, term):
+    """Earliest match of any variant, preferring the longest variant at equal start."""
+    best = None
+    for v in variants(term):
+        m = flex_regex(v).search(line)
+        if m and (best is None or (m.start(), -len(v)) < (best[0].start(), -len(best[1]))):
+            best = (m, v)
+    return best
 
 
 def content_without_gloss_tables(text):
@@ -143,10 +168,11 @@ def content_without_gloss_tables(text):
 
 def appears_anywhere(term, content):
     """Relaxed presence test: prose, heading or table cell (gloss tables excluded).
-    Slash-parts, space/hyphen variants and simple stems count."""
+    Slash-parts, plurals, space/hyphen variants, stems and parenthetical abbreviations count."""
     for part in [x.strip() for x in term.split("/") if x.strip()]:
-        if flex_regex(part).search(content):
-            return True
+        for v in variants(part):
+            if flex_regex(v).search(content):
+                return True
         for suf in SUFFIXES:
             stem = part[:-len(suf)]
             if part.lower().endswith(suf) and len(stem) >= 5:
@@ -174,18 +200,14 @@ def check_text(text, rows, has_table, orphan_check=True):
     flags = list(line_flags(text.split("\n")))
     for row in rows:
         term, zh = row["term"], row["zh"]
-        if "(" in term or "（" in term:
-            continue
-        rx = term_regex(term)
-        seen = False
-        for line, ok in flags:
-            if not ok:
-                continue
-            for m in rx.finditer(line):
-                seen = True
-                got = find_gloss(line, m)
-                if got is not None and got != zh and got not in valid_zh:
-                    errors.append(f"{term}: inline gloss （{got}） != table （{zh}）")
+        for v in variants(term):
+            for line, ok in flags:
+                if not ok:
+                    continue
+                for m in flex_regex(v).finditer(line):
+                    got = find_gloss(line, m)
+                    if got is not None and got != zh and got not in valid_zh:
+                        errors.append(f"{term}: inline gloss （{got}） != table （{zh}）")
         if orphan_check and not appears_anywhere(term, content):
             errors.append(f"{term}: orphan term — appears nowhere in the playbook (prose, heading or table)")
     return errors, warnings

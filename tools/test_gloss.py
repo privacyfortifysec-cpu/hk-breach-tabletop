@@ -110,5 +110,21 @@ with tempfile.TemporaryDirectory() as d:
     rc, out = run("check", p)
     case("truly absent term is orphan", rc == 1 and "orphan" in out, out)
 
+with tempfile.TemporaryDirectory() as d:
+    t = TABLE.replace("| blast radius | 影響範圍 | L3 | 自撰 | 受影響系統範圍 |",
+                      "| identity document number | 身份證明文件號碼 | L5 | 政府表格用語 | 文件上的編號 |")
+    body = BODY.replace("and the blast radius of the incident", "covering identity document numbers held")
+    p = make(d, table=t, body=body)
+    rc, out = run("check", p)
+    case("plural form matches (number -> numbers)", "orphan" not in out, out)
+
+with tempfile.TemporaryDirectory() as d:
+    t = TABLE.replace("| blast radius | 影響範圍 | L3 | 自撰 | 受影響系統範圍 |",
+                      "| business email compromise (BEC) | 商業電郵騙案 | L4 | 警方用語 | 商業電郵騙案 |")
+    body = BODY.replace("and the blast radius of the incident", "direct BEC/CEO-fraud against firms")
+    p = make(d, table=t, body=body)
+    rc, out = run("check", p)
+    case("abbreviation form matches (BEC alone)", "orphan" not in out, out)
+
 print(f"\n{PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)
