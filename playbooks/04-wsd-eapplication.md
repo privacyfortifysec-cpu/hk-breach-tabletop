@@ -13,13 +13,13 @@
 
 ## 0. Executive summary
 
-The Water Supplies Department (WSD) announced on 5 December 2026 that it had learnt, on the evening of **3 December**, of a cybersecurity incident involving **unauthorised access** to its **e-Application System**. Preliminary findings indicated that the system's **email account had been illegally used by hackers**, as a result of which the system may have sent emails containing **verification codes** to affected users. WSD confirmed that **two users received such emails** and has told them to ignore them.
+The Water Supplies Department (WSD) announced on 5 December 2026 that it had learnt, on the evening of **3 December**, of a cybersecurity incident involving **unauthorised access（未經授權存取）** to its **e-Application System**. Preliminary findings indicated that the system's **email account had been illegally used by hackers**, as a result of which the system may have sent emails containing **verification codes（驗證碼）** to affected users. WSD confirmed that **two users received such emails** and has told them to ignore them.
 
-The system holds particulars of about **1,400 users, all companies or organisations** — company names, contact-person names, telephone and fax numbers, correspondence addresses and email addresses. WSD stated the incident **does not involve individual users or identity-document data**, and that whether personal data was actually leaked — and the scope of impact — **remains under investigation**.
+The system holds particulars of about **1,400 users, all companies or organisations** — company names, contact-person names, telephone and fax numbers, correspondence addresses and email addresses（電郵地址）. WSD stated the incident **does not involve individual users or identity-document data**, and that whether personal data（個人資料） was actually leaked — and the scope of impact — **remains under investigation**.
 
 WSD immediately cut the system's and its related servers' external connections, reported the matter to the Police, and notified the **PCPD** and the **Digital Policy Office (DPO)**.
 
-**The defining complexity:** this is a **supply-of-trust** problem. The attacker didn't merely read data — they **operated from inside the government's own mail infrastructure**. The victim's own domain reputation became the phishing vehicle. That is materially different from a pure data-exposure case, and it is the reason a 1,400-record incident deserves war-room treatment.
+**The defining complexity:** this is a **supply-of-trust** problem. The attacker didn't merely read data — they **operated from inside the government's own mail infrastructure**. The victim's own domain reputation became the phishing（網絡釣魚） vehicle. That is materially different from a pure data-exposure case, and it is the reason a 1,400-record incident deserves war-room treatment.
 
 ---
 
@@ -63,7 +63,7 @@ WSD immediately cut the system's and its related servers' external connections, 
 | Integrity | **MEDIUM-HIGH** | The attacker wrote into the system's own mail channel — sending capability is an integrity breach, not merely confidentiality |
 | Availability | **MEDIUM** | System + related servers disconnected from external networks |
 
-**Overall severity: MEDIUM-HIGH.** Small headcount, business-contact data class — but the *integrity* dimension (weaponised government mail) elevates it well beyond a routine exposure.
+**Overall severity: MEDIUM-HIGH.** Small headcount, business-contact data class — but the *integrity* dimension (weaponised government mail) elevates it well beyond a routine exposure（暴露風險／可能外洩）.
 
 ---
 
@@ -106,7 +106,7 @@ WSD immediately cut the system's and its related servers' external connections, 
 
 ### T+72h → T+1 week — Recovery & comms
 - Restore connectivity and services only after credential and mail-channel hardening is verified.
-- Notify the ~1,400 organisational users with specific guidance — their contacts are now a BEC/vishing target list.
+- Notify the ~1,400 organisational users with specific guidance — their contacts are now a BEC（商業電郵騙案）/vishing（語音釣魚） target list.
 - Publish a post-incident summary through the standard government channel.
 
 ---
@@ -123,7 +123,7 @@ WSD immediately cut the system's and its related servers' external connections, 
 
 ### The supply-of-trust twist: domain reputation as a weapon
 
-Under PDPO, the department is the **data user** owing duties to the **data subjects** whose contact details sit in the system — a duty made harder by the attacker abusing the department's own mail channel, so even its warnings need **sender authentication (SPF/DKIM/DMARC)** where possible, while acknowledging those controls cannot stop a genuinely compromised account.
+Under PDPO, the department is the **data user（資料使用者）** owing duties to the **data subjects（資料當事人）** whose contact details sit in the system — a duty made harder by the attacker abusing the department's own mail channel, so even its warnings need **sender authentication (SPF/DKIM/DMARC)** where possible, while acknowledging those controls cannot stop a genuinely compromised account.
 - The attacker sent **from inside WSD's own mail infrastructure**, so SPF/DKIM/DMARC checks *pass*. That's the nightmare those controls cannot solve: it isn't spoofing, it's the genuine account.
 - **Obligation beyond PDPO:** a government department owes the public a duty of trust in government communications. Explicit public guidance (which WSD issued) is part of remediation, not optional PR.
 - **Prior art, same department:** HKCERT warned in March 2026 about phishing scams *impersonating* WSD via fake water bills. WSD's brand was already a phishing lure before its own mail account was compromised — so the trust deficit predates this incident and the remediation must address it too.
@@ -134,17 +134,17 @@ Under PDPO, the department is the **data user** owing duties to the **data subje
 ## 5. Hardening & lessons
 
 ### 5.1 Email-channel hardening (the core lesson)
-- **MFA on every mail-capable service account** — application/system mailboxes included, not just human users.
+- **MFA（多重身份認證） on every mail-capable service account** — application/system mailboxes included, not just human users.
 - **Outbound mail anomaly alerting:** a system mailbox emitting verification-code emails outside its normal pattern should trip an alert *before* users receive them.
 - **Send-capability separation:** application mailboxes should be send-restricted to intended recipients/domains, never general-purpose.
 
 ### 5.2 Application & credential hygiene
 - Rotate credentials on system and service accounts; eliminate shared or vendor-default credentials.
-- MFA + PAM for admin access; break-glass with full audit.
+- MFA + PAM（特權存取管理） for admin access; break-glass with full audit.
 - Secure SDLC review of the mail-send function: who can trigger it, from where, with what content.
 
 ### 5.3 Government ICT baseline (DPO alignment)
-- Align with the DPO's ICT security baseline: patching, **network segmentation**, logging, incident-reporting cadence.
+- Align with the DPO's ICT security baseline: patching, **network segmentation（網絡分隔）**, logging, incident-reporting cadence.
 - Whole-of-government threat-intel sharing — the verification-code pivot may target other departments next.
 
 ### 5.4 Data retention (DPP2)
@@ -191,6 +191,34 @@ Under PDPO, the department is the **data user** owing duties to the **data subje
 
 ---
 
-### 中英詞彙 Glossary
+## 詞彙對照及釋義
 
-本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。
+| 英文術語 | 中文 | 信心分 | 來源 | 定義 |
+|---|---|---|---|---|
+| personal data | 個人資料 | L5 | 《個人資料（私隱）條例》第2條 | 可直接或間接辨識在世人士身分的資料。 |
+| data subject | 資料當事人 | L5 | 《個人資料（私隱）條例》 | 個人資料所關乎的當事人。 |
+| data user | 資料使用者 | L5 | 《個人資料（私隱）條例》 | 控制個人資料收集、持有、處理或使用的人。 |
+| unauthorised access | 未經授權存取 | L4 | 政府新聞公報用語 | 未獲授權而進入或查閱系統或資料。 |
+| access | 存取／查閱 | L4 | 業界通用 | 進入並讀取資料，但不必然取走資料。 |
+| exposure | 暴露風險／可能外洩 | L4 | PCPD 用語（「可能外洩」） | 資料處於可能被未獲授權者接觸的狀態。 |
+| exfiltration | 資料竊取 | L4 | 業界通用 | 資料被未獲授權者實際取走。 |
+| phishing | 網絡釣魚 | L4 | 業界通用（HKCERT 亦用） | 偽冒機構發出訊息，誘騙受害人提供資料或開啟惡意連結。 |
+| vishing | 語音釣魚 | L3 | 自撰 | 以語音電話方式進行的網絡釣魚。 |
+| business email compromise (BEC) | 商業電郵騙案 | L4 | 警方反詐騙宣傳用語 | 冒充公司高層或業務夥伴的商業電郵騙案。 |
+| verification code | 驗證碼 | L4 | 業界通用 | — |
+| email address | 電郵地址 | L5 | 政府表格用語 | — |
+| multi-factor authentication (MFA) | 多重身份認證 | L5 | 數字政策辦公室（「智方便」） | 要求兩種或以上驗證因素的認證機制。 |
+| privileged access management (PAM) | 特權存取管理 | L4 | 業界通用 | 管理及監控特權帳戶存取的機制。 |
+| least privilege | 最小權限 | L4 | 業界通用 | 僅授予完成職務所需的最小權限。 |
+| network segmentation | 網絡分隔 | L4 | 業界通用 | 將網絡劃分為多個區段以限制橫向移動。 |
+| third-party risk | 第三方風險 | L3 | 自撰 | 因外判商或合作夥伴而產生的安全風險。 |
+| incident response | 事故應變 | L3 | 自撰 | 對安全事故的準備、偵測、應對與復原流程。 |
+| containment | 遏制／封鎖 | L3 | 自撰 | 隔離事故，阻止其進一步擴散。 |
+| eradication | 根除 | L3 | 自撰 | 移除事故成因及殘留。 |
+| recovery | 復原 | L3 | 自撰 | 恢復受影響系統並驗證其完整性。 |
+| threat vector / attack vector | 威脅途徑／攻擊途徑 | L3 | 自撰 | 攻擊者用以入侵系統的路徑或方法。 |
+| sender authentication (SPF/DKIM/DMARC) | 寄件人認證 | L4 | 業界通用 | 驗證寄件人域名的電郵認證機制；當帳戶本身被盜用時無法阻止濫用。 |
+
+---
+
+完整中英對照及定義見 [glossary.md](../glossary.md)。
