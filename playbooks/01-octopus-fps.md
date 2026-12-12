@@ -13,7 +13,7 @@
 
 ## 0. Executive summary
 
-Octopus Cards Limited detected a cyberattack on the morning of 27 November 2026. The initial disclosure covered ~7,500 customers (names, photographs, some Automatic Add Value Service details) and ~22,000 merchants (contact persons' names, titles, emails, phone numbers). On 2 December the scope widened materially: attackers had unlawfully obtained ~600,000 **payee records** through Octopus's connection to the Faster Payment System (FPS), plus ~700 copies of identity documents submitted with Personalised Octopus applications.
+Octopus Cards Limited detected a cyberattack on the morning of 27 November 2026. The initial disclosure covered ~7,500 customers (names, photographs, some Automatic Add Value Service details) and ~22,000 merchants (contact persons' names, titles, emails, phone numbers). On 2 December the scope widened materially: attackers had unlawfully obtained — a confirmed **exfiltration**, not merely exposed data — ~600,000 **payee records** through Octopus's connection to the Faster Payment System (FPS), plus ~700 copies of identity documents submitted with Personalised Octopus applications.
 
 Octopus stated no bank account numbers, credit card information, login details, passwords, or fund transfers were involved, and no customer financial loss had been identified. Wallet-to-bank transfers by mobile number may be temporarily affected for some customers.
 
@@ -74,7 +74,7 @@ Octopus stated no bank account numbers, credit card information, login details, 
 
 ---
 
-## 3. Detect → Contain → Eradicate → Recover
+## 3. Incident response: Detect → Contain → Eradicate → Recover
 
 ### T+0 — Detection (27 Nov, morning)
 - Anomaly detected (source undisclosed). Declare incident, convene war room.
@@ -108,7 +108,7 @@ Octopus stated no bank account numbers, credit card information, login details, 
 
 | Obligation | Applies? | Notes |
 |---|---|---|
-| **PDPO (Cap 486)** DPP1 (purpose/collection), DPP2 (retention), DPP4 (security) | ✅ | Security safeguard duty engaged; retention of 600k payee records and 700 ID copies becomes a live question under DPP2 |
+| **PDPO (Cap 486)** DPP1 (purpose/collection), DPP2 (retention), DPP4 (security) | ✅ | Security safeguard duty owed to **data subjects**; Octopus is the **data user**; retention of 600k payee records and 700 ID copies becomes a live question under DPP2 |
 | **PCPD breach notification** | ✅ (voluntary, current law) | Notified; PCPD may open compliance check |
 | **Police report** | ✅ | Cybercrime reporting |
 | **HKMA — Stored Value Facility supervision** (Cap 584) | ✅ | Octopus is an SVF licensee; HKMA engagement on incident, resilience, and customer protection |
@@ -116,6 +116,8 @@ Octopus stated no bank account numbers, credit card information, login details, 
 | **Mandatory-notification + fines proposal** (announced 30 Nov 2026) | ⚠️ Prospective | If enacted, changes breach timelines + penalties; relevant to future-state planning |
 
 ### The notification twist: payees ≠ customers
+
+Under PDPO, Octopus remains the **data user** owing duties to the **data subjects** — including payees who never held an Octopus Wallet, a population that exceeds its customer base.
 - The ~600,000 payee records may include people with **no Octopus Wallet** — i.e., non-customers.
 - Under PDPO, the "data user" (Octopus) still owes notification/response duties, but it may lack direct contact consent for many payees.
 - Practical response: layered notification — direct contact where possible, public notice + media + regulator-brokered coordination where not.
