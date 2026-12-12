@@ -176,6 +176,12 @@ def appears_anywhere(term, content):
         for v in variants(part):
             if flex_regex(v).search(content):
                 return True
+            # hyphenated compounds: HKID-misuse, blast-radius. Presence only —
+            # inline glossing still uses the strict boundary so we never insert
+            # inside a compound word.
+            body = r"[\s\-]".join(re.escape(tok) for tok in re.split(r"[\s\-]", v))
+            if re.search(r"(?<![\w-])" + body + r"(?=-[\w])", content, re.I):
+                return True
         for suf in SUFFIXES:
             stem = part[:-len(suf)]
             if part.lower().endswith(suf) and len(stem) >= 5:

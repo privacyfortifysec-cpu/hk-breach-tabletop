@@ -137,5 +137,14 @@ with tempfile.TemporaryDirectory() as d:
     rc, out = run("apply", p)
     case("two insertions on one line stay additive", rc == 0 and "inserted 2" in out, out)
 
+with tempfile.TemporaryDirectory() as d:
+    t = TABLE.replace("<!-- gloss-table:end -->",
+                      "| HKID | 香港身份證 | L5 | 官方用語 | 身份證明文件 |\n<!-- gloss-table:end -->")
+    body = BODY.replace("and the blast radius of the incident.",
+                        "and the blast radius of the incident, plus HKID-misuse guidance for holders.")
+    p = make(d, table=t, body=body)
+    rc, out = run("check", p)
+    case("hyphenated compound counts as present", "orphan" not in out, out)
+
 print(f"\n{PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)
