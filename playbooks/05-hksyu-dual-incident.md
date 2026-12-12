@@ -13,7 +13,7 @@
 
 ## 0. Executive summary
 
-Hong Kong Shue Yan University (HKSYU) discovered on **30 November 2026** that its **WebSIMS** student information system had been intruded, with the **passwords of 227 users changed** and data exposed: student names, **partial identity-card numbers**, correspondence addresses, student and emergency-contact telephone numbers, and departments of study. **On the same day**, the **research postgraduate admission system** was also attacked, exposing the names and contact details of **490 users**. No credit-card or similar financial data was involved.
+Hong Kong Shue Yan University (HKSYU) discovered on **30 November 2026** that its **WebSIMS** student information system had suffered **unauthorised access**, with the **passwords of 227 users changed** and **personal data** exposed: student names, **partial HKID numbers**, correspondence addresses, student and emergency-contact telephone numbers, and departments of study. **On the same day**, the **research postgraduate admission system** was also attacked, exposing the names and contact details of **490 users**. No credit-card or similar financial data was involved.
 
 The university reported the matter publicly on **1 December**.
 
@@ -31,7 +31,7 @@ The university reported the matter publicly on **1 December**.
 | 2 | PG admission system attacked the **same day** | ✅ Confirmed | HKSYU / media |
 | 3 | Exactly **two** systems involved — no third reported | ✅ Confirmed | media |
 | 4 | 227 WebSIMS users had their passwords **changed**, with data exposed as a result | ✅ Confirmed (the fact of the change) | HKSYU / media |
-| 5 | WebSIMS data: student names, **partial** identity-card numbers, correspondence addresses, student + emergency-contact phones, department of study | ✅ Confirmed | HKSYU / media |
+| 5 | WebSIMS data: student names, **partial** HKID numbers, correspondence addresses, student + emergency-contact phones, department of study | ✅ Confirmed | HKSYU / media |
 | 6 | PG admission system: names + contact details of 490 users | ✅ Confirmed | HKSYU / media |
 | 7 | No credit-card / financial data involved | ✅ Confirmed | HKSYU / media |
 | 8 | Total affected: >700 users (227 + 490) | ✅ Confirmed (derived) | — |
@@ -46,7 +46,7 @@ The university reported the matter publicly on **1 December**.
 
 | Data class | Scale | Revocable? | Risk |
 |---|---|---|---|
-| **Partial** identity-card numbers | some of 227 | **No** — partial, but identifying in combination | Identity-verification defeat when paired with name + contact data |
+| **Partial** HKID numbers | some of 227 | **No** — partial, but identifying in combination | Identity-verification defeat when paired with name + contact data |
 | Names + addresses | 227 + 490 | No | Doxing, targeted phishing, physical-world fraud |
 | Student + emergency-contact phones | 227 | Partially | Vishing/smishing — "emergency" pretexts against parents and contacts |
 | Departments of study | 227 | No | Spear-phishing with academic context |
@@ -72,14 +72,14 @@ The university reported the matter publicly on **1 December**.
 |----|-----------|-----------|-------|------------------|
 | H1 | **Single attacker, two entry points** — one actor compromised WebSIMS and the PG system by different means | **MEDIUM** | Same-day discovery, same organisation, same data-extraction goal | Different tech stacks and data sets; could be two actors |
 | H2 | **Two independent attackers** — coincidental overlap in the same surge window | LOW–MED | The November surge hit many HK organisations; HKSYU drew two | Same-day, same-org coincidence is statistically suspicious |
-| H3 | **Shared infrastructure/vendor compromise** — common platform, hosting, or admin/SSO path | MEDIUM | Would explain simultaneous discovery | No common vendor named |
+| H3 | **Third-party risk** / shared infrastructure-vendor compromise — common platform, hosting, or admin/SSO path | MEDIUM | Would explain simultaneous discovery | No common vendor named |
 | H4 | **Credential-stuffing / password-reuse** against student accounts (WebSIMS) plus an opportunistic admissions-system breach | MEDIUM | Mass password changes are a classic account-takeover signature | "Partial ID numbers" exposure suggests system-level access, not merely account-level |
 
 **Training takeaway:** the *ordering* of investigation depends on the hypothesis. If H1 (single actor), hunt for a pivot path between systems. If H2 (two actors), run two fully separate investigations. If H3 (shared infra), you have one root cause. Until that converges, you run **all three in parallel** — which is precisely the resource-contention problem in §3.
 
 ---
 
-## 3. Detect → Contain → Eradicate → Recover
+## 3. Incident response: Detect → Contain → Eradicate → Recover
 
 ### T+0 — Detection (30 Nov, two discoveries)
 - WebSIMS anomaly discovered (mass password changes).
@@ -118,13 +118,15 @@ The university reported the matter publicly on **1 December**.
 
 | Obligation | Applies? | Notes |
 |---|---|---|
-| **PDPO (Cap 486)** DPP1/DPP2/DPP4 | ✅ | Two data-holder systems; security safeguard duty engaged on both |
+| **PDPO (Cap 486)** DPP1/DPP2/DPP4 | ✅ | Security safeguard duty owed to **data subjects**; the university is the **data user**; two data-holder systems, duty engaged on both |
 | **PCPD breach notification** | ⚠️ Expected, **not confirmed** | Voluntary notification under current law; not confirmed in the coverage reviewed |
 | **Police report** | ⚠️ Expected, **not confirmed** | As above |
 | **Education Bureau** | ⚠️ Context only | Private university; no HKMA/IA-equivalent sector regulator |
 | **Mandatory-notification + fines proposal** | ⚠️ Prospective | Future-state timelines |
 
 ### The dual-incident twist: notification granularity
+
+Under PDPO, the university is the **data user** owing notification duties to the **data subjects** across both systems — a duty that differs by population: the 227 with password changes versus the 490 with contact-data exposure.
 - Two systems, two populations, two risk profiles. A single combined notice risks **over-notifying** (the 490 PG applicants had no password exposure) or **under-explaining** (the 227 WebSIMS users need specific credential-stuffing guidance).
 - Best practice: one incident umbrella, **two tailored notifications**.
 
