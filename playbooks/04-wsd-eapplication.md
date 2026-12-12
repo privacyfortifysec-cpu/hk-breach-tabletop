@@ -13,7 +13,7 @@
 
 ## 0. Executive summary
 
-The Water Supplies Department (WSD) announced on 5 December 2026 that it had learnt, on the evening of **3 December**, of a cybersecurity incident affecting its **e-Application System**. Preliminary findings indicated that the system's **email account had been illegally used by hackers**, as a result of which the system may have sent emails containing **verification codes** to affected users. WSD confirmed that **two users received such emails** and has told them to ignore them.
+The Water Supplies Department (WSD) announced on 5 December 2026 that it had learnt, on the evening of **3 December**, of a cybersecurity incident involving **unauthorised access** to its **e-Application System**. Preliminary findings indicated that the system's **email account had been illegally used by hackers**, as a result of which the system may have sent emails containing **verification codes** to affected users. WSD confirmed that **two users received such emails** and has told them to ignore them.
 
 The system holds particulars of about **1,400 users, all companies or organisations** — company names, contact-person names, telephone and fax numbers, correspondence addresses and email addresses. WSD stated the incident **does not involve individual users or identity-document data**, and that whether personal data was actually leaked — and the scope of impact — **remains under investigation**.
 
@@ -76,13 +76,13 @@ WSD immediately cut the system's and its related servers' external connections, 
 | H1 | **Compromised system email account** (weak/leaked/reused credential on the e-Application mail account) | **MEDIUM-HIGH** | WSD said the system's email account was *illegally used* — the mail account itself is the named vector | Could be a mail-send function abused after a different entry point |
 | H2 | **Web-application vulnerability** (broken auth, injection) in the e-Application System | MEDIUM | Public-facing gov application; data + mail-send reachable from one compromise | WSD gave no application-vulnerability detail |
 | H3 | **Credential-based access** (stolen/phished admin account) | MEDIUM | Typical for systems with multiple vendor/maintenance accounts | No credential detail published |
-| H4 | **Supplier/vendor compromise** (e-Application system maintainer) | MEDIUM | Consistent with the Nov surge's supplier-breach pattern | No supplier named |
+| H4 | **Third-party risk** / supplier-vendor compromise (e-Application system maintainer) | MEDIUM | Consistent with the Nov surge's supplier-breach pattern | No supplier named |
 
 **Training takeaway:** H1 and H4 have the sharpest governance consequences. H1 says "your own mail credential was the crown jewel"; H4 says "your vendor was the door." Different owners, different fixes — both plausible until forensics converge.
 
 ---
 
-## 3. Detect → Contain → Eradicate → Recover
+## 3. Incident response: Detect → Contain → Eradicate → Recover
 
 ### T+0 — Detection (evening of 3 Dec)
 - Incident learnt. Critical early question: **has the system's mail-send capability been abused?**
@@ -115,13 +115,15 @@ WSD immediately cut the system's and its related servers' external connections, 
 
 | Obligation | Applies? | Notes |
 |---|---|---|
-| **PDPO (Cap 486)** DPP1/DPP2/DPP4 | ✅ | Contact-person names are personal data; security safeguard duty engaged. No identity documents, so the harm ceiling is materially lower |
+| **PDPO (Cap 486)** DPP1/DPP2/DPP4 | ✅ | Security safeguard duty owed to **data subjects**; the department is the **data user**; contact-person names are personal data. No identity documents, so the harm ceiling is materially lower |
 | **PCPD breach notification** | ✅ Confirmed | Notified |
 | **Police report** | ✅ Confirmed | Made |
 | **Digital Policy Office (DPO)** | ✅ Confirmed | Government ICT security baseline; whole-of-government coordination |
 | **Mandatory-notification + fines proposal** | ⚠️ Prospective | Future-state timelines for government data users |
 
 ### The supply-of-trust twist: domain reputation as a weapon
+
+Under PDPO, the department is the **data user** owing duties to the **data subjects** whose contact details sit in the system — a duty made harder by the attacker abusing the department's own mail channel, so even its warnings need **sender authentication (SPF/DKIM/DMARC)** where possible, while acknowledging those controls cannot stop a genuinely compromised account.
 - The attacker sent **from inside WSD's own mail infrastructure**, so SPF/DKIM/DMARC checks *pass*. That's the nightmare those controls cannot solve: it isn't spoofing, it's the genuine account.
 - **Obligation beyond PDPO:** a government department owes the public a duty of trust in government communications. Explicit public guidance (which WSD issued) is part of remediation, not optional PR.
 - **Prior art, same department:** HKCERT warned in March 2026 about phishing scams *impersonating* WSD via fake water bills. WSD's brand was already a phishing lure before its own mail account was compromised — so the trust deficit predates this incident and the remediation must address it too.
@@ -142,7 +144,7 @@ WSD immediately cut the system's and its related servers' external connections, 
 - Secure SDLC review of the mail-send function: who can trigger it, from where, with what content.
 
 ### 5.3 Government ICT baseline (DPO alignment)
-- Align with the DPO's ICT security baseline: patching, segmentation, logging, incident-reporting cadence.
+- Align with the DPO's ICT security baseline: patching, **network segmentation**, logging, incident-reporting cadence.
 - Whole-of-government threat-intel sharing — the verification-code pivot may target other departments next.
 
 ### 5.4 Data retention (DPP2)

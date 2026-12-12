@@ -95,6 +95,7 @@
 | phishing | 網絡釣魚 | L4 | 業界通用（HKCERT 亦用） | 偽冒機構發出訊息，誘騙受害人提供資料或開啟惡意連結。 |
 | smishing | 釣魚短訊 | L4 | 業界通用 | 以短訊方式進行的網絡釣魚。 |
 | vishing | 語音釣魚 | L3 | 自撰 | 以語音電話方式進行的網絡釣魚。 |
+| sender authentication (SPF/DKIM/DMARC) | 寄件人認證 | L4 | 業界通用 | 驗證寄件人域名的電郵認證機制；當帳戶本身被盜用時無法阻止濫用。 |
 | business email compromise (BEC) | 商業電郵騙案 | L4 | 警方反詐騙宣傳用語 | 冒充公司高層或業務夥伴的商業電郵騙案。 |
 | credential stuffing | 憑證填充 | L3 | 自撰 | 利用外洩憑證大量嘗試登入的攻擊。 |
 | identity document number | 身份證明文件號碼 | L5 | 政府表格用語 | 身份證明文件上的編號。 |
