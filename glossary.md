@@ -17,7 +17,7 @@
 | Manulife (International) Limited | 宏利人壽保險（國際）有限公司（宏利） |
 | Hong Kong Institute of Certified Public Accountants (HKICPA) | 香港會計師公會 |
 | Sun Life Hong Kong | 香港永明金融 |
-| Hong Kong Adventist Hospital (Stubbs Road) | 香港港安醫院（司徒拔道） |
+| Hong Kong Adventist Hospital (Stubbs Road) | 香港港安醫院—司徒拔道 |
 | Social Career | 社職 |
 | Gleneagles Hospital | 港怡醫院 |
 | Hong Kong Baptist Hospital | 香港浸信會醫院 |
@@ -26,7 +26,7 @@
 | Bupa Hong Kong | 保柏（亞洲） |
 | AEON Credit Service (Asia) | AEON信貸財務（亞洲） |
 | 24/7 Fitness | 24/7 Fitness（保留英文） |
-| Hong Kong Arts Festival | 香港藝術節 |
+| Hong Kong Arts Festival Society | 香港藝術節協會（香港藝術節） |
 | URBTIX | 城市售票網 |
 | Leisure and Cultural Services Department (LCSD) | 康樂及文化事務署 |
 | SmartPLAY | 康體通 |
@@ -41,7 +41,7 @@
 | Hong Kong Science and Technology Parks (HKSTP) | 香港科技園公司 |
 | Prince Philip Dental Hospital | 菲臘牙科醫院 |
 | Senior Citizen Home Safety Association (SCHSA) | 長者安居協會 |
-| 管家易 (SCHSA service) | 一線通管家易 |
+| 一線通管家易® (SCHSA service; short form 管家易) | 一線通管家易®（簡稱「管家易」） |
 
 ---
 
@@ -92,7 +92,7 @@
 | unauthorised access | 未經授權存取 |
 | access | 存取／查閱 |
 | exposure | 暴露風險／可能外洩 |
-| exfiltration | 資料竊取／外洩 |
+| exfiltration | 資料竊取 |
 | confidentiality / integrity / availability (CIA) | 保密性／完整性／可用性 |
 | incident response | 事故應變 |
 | containment | 遏制／封鎖 |
@@ -108,7 +108,7 @@
 | identity document number | 身份證明文件號碼 |
 | HKID | 香港身份證 |
 | passport number | 護照號碼 |
-| tokenization | 代碼化（令牌化） |
+| tokenization | 代碼化 |
 | encryption | 加密 |
 | multi-factor authentication (MFA) | 多因素認證 |
 | privileged access management (PAM) | 特權存取管理 |
@@ -154,8 +154,10 @@
 
 - **衞 vs 衛**：香港政府及法定機構用「衞生署」（「衞」中間多一橫），不要寫成「衛生署」。
 - **醫療紀錄號碼**：依私隱專員公署用語（「號碼」而非「編號」）。
+- **一線通管家易®**：長者安居協會的註冊服務品牌；官方網站亦用簡稱「管家易」。兩者指同一服務。
+- **香港港安醫院—司徒拔道**：衞生署中文新聞稿用破折號（—），非括號。
 - **資料外洩 vs 資料竊取**：`外洩` 泛指洩漏；`竊取` 指被取走。對應英文 verb taxonomy（accessed / exposed / exfiltrated）。
-- **保留英文**：24/7 Fitness、OneDegree、MoneySmart、AEON 為品牌登記名稱，不另譯。
+- **保留英文**：24/7 Fitness、OneDegree、MoneySmart 為品牌登記名稱，不另譯。AEON 設有登記中文名稱（AEON信貸財務（亞洲）），見機構名稱表。
 
 ---
 
