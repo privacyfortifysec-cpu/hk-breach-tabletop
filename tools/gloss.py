@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""gloss.py — inline gloss generator + consistency gate.
+
+Subcommands
+  check   validate table + inline glosses (mismatch, orphan, level rules). Exit 1 on error.
+  apply   insert missing first-occurrence inline glosses. Idempotent.
+  verify  validate the confidence columns only (L5/L4 need 來源; L2/L1 forbidden).
+
+Table lives between <!-- gloss-table:start --> and <!-- gloss-table:end -->,
+five columns:  英文術語 | 中文 | 信心分 | 來源 | 定義
+"""
+import re
+import sys
+from pathlib import Path
+
+START = "<!-- gloss-table:start -->"
+END = "<!-- gloss-table:end -->"
+LEVELS = ("L5", "L4", "L3", "L2", "L1")
+COLUMNS = ("英文術語", "中文", "信心分", "來源", "定義")
+
+
+def parse_table(text):
+    """Return (rows, has_table). rows: list of dicts."""
+    if START not in text or END not in text:
+        return [], False
+    block = text[text.index(START):text.index(END)]
+    rows = []
+    for line in block.splitlines():
+        s = line.strip()
+        if not s.startswith("|"):
+            continue
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        if len(cells) < 5:
+            continue
+        if cells[0] in COLUMNS or set(cells[0]) <= set("-: "):
+            continue
+        rows.append(dict(term=cells[0], zh=cells[1], level=cells[2],
+                         source=cells[3], defn=cells[4]))
+    return rows, True
+
+
+def line_flags(lines):
+    """Yield (line, glossable) — prose only: no headings, tables, fences, entity lines."""
+    fence = in_table = False
+    for ln in lines:
+        s = ln.strip()
+        if s.startswith("```"):
+            fence = not fence
+            yield ln, False; continue
+        if fence:
+            yield ln, False; continue
+        if START in s:
+            in_table = True; yield ln, False; continue
+        if END in s:
+            in_table = False; yield ln, False; continue
+        if in_table:
+            yield ln, False; continue
+        if s.startswith("#") or s.startswith("|") or "機構名稱" in s:
+            yield ln, False; continue
+        yield ln, True
+
+
+def term_regex(term):
+    return re.compile(r"(?<![\w-])" + re.escape(term) + r"(?![\w-])", re.I)
+
+
+def find_gloss(line, match):
+    """If the match is already followed by （...）, return that parenthetical text."""
+    tail = line[match.end():]
+    if not tail.startswith("（"):
+        return None
+    close = tail.find("）")
+    return tail[1:close] if close > 0 else None
+
+
+def apply_glosses(text, rows):
+    """Insert first-occurrence glosses. Returns (new_text, insertions) where
+    insertions are (line_idx, col, length) of added text."""
+    lines = text.split("\n")
+    flags = list(line_flags(lines))
+    insertions = []
+    for row in rows:
+        term, zh = row["term"], row["zh"]
+        if "(" in term or "（" in term:
+            continue  # already carries an abbreviation; do not gloss inline
+        rx = term_regex(term)
+        for idx, (line, ok) in enumerate(flags):
+            if not ok:
+                continue
+            m = rx.search(line)
+            if not m:
+                continue
+            if find_gloss(line, m) is not None:
+                break  # already glossed somewhere; first occurrence handled
+            ins = "（" + zh + "）"
+            newline = line[:m.end()] + ins + line[m.end():]
+            lines[idx] = newline
+            flags[idx] = (newline, ok)
+            insertions.append((idx, m.end(), len(ins)))
+            break
+    return "\n".join(lines), insertions
+
+
+def strip_insertions(text, insertions):
+    lines = text.split("\n")
+    for idx, col, length in sorted(insertions, reverse=True):
+        ln = lines[idx]
+        lines[idx] = ln[:col] + ln[col + length:]
+    return "\n".join(lines)
+
+
+def check_text(text, rows, has_table):
+    errors, warnings = [], []
+    if not has_table:
+        return ["no gloss table found (markers missing)"], warnings
+    for row in rows:
+        tag = row["term"]
+        if row["level"] not in LEVELS:
+            errors.append(f"{tag}: bad level {row['level']!r}")
+        if row["level"] in ("L5", "L4") and not row["source"]:
+            errors.append(f"{tag}: {row['level']} requires 來源")
+        if row["level"] in ("L2", "L1"):
+            errors.append(f"{tag}: {row['level']} must never ship")
+        if row["level"] == "L3" and not row["source"]:
+            warnings.append(f"{tag}: L3 with no note in 來源")
+    flags = list(line_flags(text.split("\n")))
+    for row in rows:
+        term, zh = row["term"], row["zh"]
+        if "(" in term or "（" in term:
+            continue
+        rx = term_regex(term)
+        seen = False
+        for line, ok in flags:
+            if not ok:
+                continue
+            for m in rx.finditer(line):
+                seen = True
+                got = find_gloss(line, m)
+                if got is not None and got != zh:
+                    errors.append(f"{term}: inline gloss （{got}） != table （{zh}）")
+        if not seen:
+            errors.append(f"{term}: orphan term — appears in no prose line")
+    return errors, warnings
+
+
+def main(argv):
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=("check", "apply", "verify"))
+    ap.add_argument("paths", nargs="+")
+    a = ap.parse_args(argv)
+
+    rc = 0
+    for raw in a.paths:
+        p = Path(raw)
+        text = p.read_text()
+        rows, has_table = parse_table(text)
+
+        if a.cmd == "verify":
+            errs, warns = check_text(text, rows, has_table)
+            errs = [e for e in errs if "orphan" not in e and "inline gloss" not in e]
+        elif a.cmd == "check":
+            errs, warns = check_text(text, rows, has_table)
+        else:  # apply
+            if not has_table:
+                print(f"{p}: no gloss table, skipped"); continue
+            new, ins = apply_glosses(text, rows)
+            if new != text:
+                # additive guarantee: removing our insertions must restore the original byte-for-byte
+                assert strip_insertions(new, ins) == text, f"{p}: non-additive change detected"
+                p.write_text(new)
+                print(f"{p}: inserted {len(ins)} gloss(es)")
+            else:
+                print(f"{p}: up to date ({len(rows)} terms)")
+            errs, warns = check_text(p.read_text(), rows, has_table)
+
+        for w in warns:
+            print(f"  warn  {p.name}: {w}")
+        for e in errs:
+            print(f"  ERROR {p.name}: {e}")
+            rc = 1
+        if not errs and not warns:
+            print(f"{p}: clean")
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
