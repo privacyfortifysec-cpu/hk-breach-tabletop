@@ -13,7 +13,7 @@
 
 ## 0. Executive summary
 
-Quality HealthCare Medical Services (QHMS) — a major private medical services group (clinics, diagnostics, health screening) — identified unauthorised access to personal information held in one of its databases. The Privacy Commissioner indicated on preliminary information that **~300,000 people may be affected**, with exposed data including **names, HKID numbers, dates of birth, telephone numbers, gender, medical record numbers, registration numbers and company numbers — but not health/clinical data**.
+Quality HealthCare Medical Services (QHMS) — a major private medical services group (clinics, diagnostics, health screening) — identified unauthorised access to **personal data** held in one of its databases. The Privacy Commissioner indicated on preliminary information that **~300,000 people may be affected**, with exposed data including **names, HKID numbers, dates of birth, telephone numbers, gender, medical record numbers, registration numbers and company numbers — but not health/clinical data**.
 
 QHMS blocked the unauthorised access and reset its server and database credentials. The **Department of Health** demanded a detailed report within four weeks. Critically, the **Health Bureau's Electronic Health Record Office (eHRO) suspended QHMS's connection to eHealth** — the territory-wide electronic health record sharing system — on 30 November, despite the affected database having **no direct connection to eHealth**. The connection was **restored on 3 December**, after QHMS submitted an investigation report including security assessments by independent cybersecurity experts.
 
@@ -116,7 +116,7 @@ QHMS blocked the unauthorised access and reset its server and database credentia
 
 | Obligation | Applies? | Notes |
 |---|---|---|
-| **PDPO (Cap. 486)** DPP1/DPP2/DPP4 | ✅ | Security safeguard duty; retention of 300k records (incl. former patients) is a live DPP2 question |
+| **PDPO (Cap. 486)** DPP1/DPP2/DPP4 | ✅ | Security safeguard duty owed to **data subjects**; QHMS is the **data user**; retention of 300k records (incl. former patients) is a live DPP2 question |
 | **PCPD breach notification** | ✅ Confirmed | Notified 26 Nov; PCPD published preliminary figures |
 | **Department of Health** | ✅ Confirmed | Detailed report required within 4 weeks — healthcare sector oversight |
 | **Health Bureau / eHRO — Electronic Health System Ordinance (Cap. 625)** | ✅ Confirmed | Connection suspended 30 Nov, resumed 3 Dec after expert-backed report |
@@ -124,6 +124,8 @@ QHMS blocked the unauthorised access and reset its server and database credentia
 | **Mandatory-notification + fines proposal** (announced 30 Nov 2026) | ⚠️ Prospective | Relevant to future-state timelines and penalties |
 
 ### The eHealth twist: containment by the regulator — and it's selective
+
+Under PDPO, Quality HealthCare is the **data user** owing notification and response duties to the **data subjects** whose records were exposed — a duty that exists independently of the eHealth suspension.
 
 The eHRO's published suspension table makes the decision logic visible. This is the single best artefact in this drill, because it shows a **risk-based test**, not a reflexive one:
 
@@ -177,7 +179,7 @@ Two lessons:
 | 4 — Comms & Network | Ingress rules, mTLS, DB network controls |
 | 5 — IAM | MFA, PAM, least privilege, credential vaulting |
 | 6 — Sec Assessment | Pentests, supplier assurance, eHealth assurance |
-| 7 — Sec Ops | DAM, SIEM/UEBA, forensic readiness, runbooks |
+| 7 — Sec Ops | DAM, SIEM/UEBA, **digital forensics** readiness, runbooks |
 | 8 — SDLC | Secure DB/app development, secret management |
 
 ---
