@@ -146,5 +146,17 @@ with tempfile.TemporaryDirectory() as d:
     rc, out = run("check", p)
     case("hyphenated compound counts as present", "orphan" not in out, out)
 
+with tempfile.TemporaryDirectory() as d:
+    body = BODY.replace("The data breach was contained.",
+                        "The Macau Personal Data Protection Act applied. The personal data of patients was involved. The data breach was contained.")
+    t = TABLE.replace("| data breach | 資料外洩 | L5 | PCPD | 個人資料外洩事故 |",
+                      "| personal data | 個人資料 | L5 | PDPO | 可辨識身分的資料 |\n"
+                      "| data breach | 資料外洩 | L5 | PCPD | 個人資料外洩事故 |")
+    p = make(d, table=t, body=body)
+    rc, out = run("apply", p)
+    txt = p.read_text()
+    case("proper noun not glossed", "Personal Data（" not in txt, out)
+    case("standalone term still glossed", "personal data（個人資料）" in txt.lower(), out)
+
 print(f"\n{PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)

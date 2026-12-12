@@ -76,6 +76,26 @@ def find_gloss(line, match):
     return tail[1:close] if close > 0 else None
 
 
+
+def next_word_capitalised(line, match):
+    """True when the match is followed by a capitalised word — i.e. it is part of a
+    longer proper noun (Macau Personal Data Protection Act), not a standalone term."""
+    rest = line[match.end():].lstrip()
+    rest = rest.lstrip("*_([\u2018\u201c")
+    return bool(rest) and rest[0].isupper()
+
+
+
+def candidate_matches(line, term):
+    """All variant matches on a line, ordered by start position."""
+    out = []
+    for v in variants(term):
+        for m in flex_regex(v).finditer(line):
+            out.append((m, v))
+    out.sort(key=lambda x: (x[0].start(), -len(x[1])))
+    return out
+
+
 def apply_glosses(text, rows):
     """Insert first-occurrence glosses. Returns (new_text, insertions) where
     insertions are (line_idx, col, length) of added text."""
@@ -90,18 +110,22 @@ def apply_glosses(text, rows):
         for idx, (line, ok) in enumerate(flags):
             if not ok:
                 continue
-            hit = earliest_match(line, term)
-            if not hit:
-                continue
-            m, _v = hit
-            if find_gloss(line, m) is not None:
+            done = False
+            for m, _v in candidate_matches(line, term):
+                if find_gloss(line, m) is not None:
+                    done = True          # first occurrence already glossed
+                    break
+                if next_word_capitalised(line, m):
+                    continue             # proper noun; try the next match on this line
+                ins = "（" + zh + "）"
+                newline = line[:m.end()] + ins + line[m.end():]
+                lines[idx] = newline
+                flags[idx] = (newline, ok)
+                insertions.append((idx, m.end(), len(ins)))
+                done = True
                 break
-            ins = "（" + zh + "）"
-            newline = line[:m.end()] + ins + line[m.end():]
-            lines[idx] = newline
-            flags[idx] = (newline, ok)
-            insertions.append((idx, m.end(), len(ins)))
-            break
+            if done:
+                break
     return "\n".join(lines), insertions
 
 
