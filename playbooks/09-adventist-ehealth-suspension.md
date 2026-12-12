@@ -5,7 +5,7 @@
 > **Type:** Tabletop exercise (post-incident war-gaming, live-status drill)
 > **Incident:** HK Adventist Hospital – Stubbs Road — unusual network activity on external web portal, detected 18 Nov 2026, disclosed 1 Dec 2026
 > **Scale:** 1,244 patients and other individuals
-> **Classification:** HIGH (HKID + passport numbers = travel-identity exposure; eHealth suspension **still active** as at 9 Dec 2026)
+> **Classification:** HIGH (HKID（香港身份證） + passport numbers（護照號碼） = travel-identity exposure（暴露風險／可能外洩）; eHealth suspension **still active** as at 9 Dec 2026)
 > **Authored:** 9 Dec 2026
 > **Status:** Exercise material only — not an official account of the incident
 
@@ -13,11 +13,11 @@
 
 ## 0. Executive summary
 
-Hong Kong Adventist Hospital – Stubbs Road (HKAH-SR) detected **unusual network activity on its external web portal on 18 November 2026** and announced the incident on **1 December**. Per the Department of Health's statement, an initial investigation showed an **unauthorised access** attempt — an unauthorised programme attempted to bypass the external portal's intended access control mechanism, potentially exposing personal data.
+Hong Kong Adventist Hospital – Stubbs Road (HKAH-SR) detected **unusual network activity on its external web portal on 18 November 2026** and announced the incident on **1 December**. Per the Department of Health's statement, an initial investigation showed an **unauthorised access（未經授權存取）** attempt — an unauthorised programme attempted to bypass the external portal's intended access control mechanism, potentially exposing personal data（個人資料）.
 
 Potentially affected data — self-service **pre-admission registration** details of **1,244 patients and other individuals**: ward and bed, name, patient number, gender, attending doctor's name, payment method, **Hong Kong Identity Card number, passport number**, date of birth, and remarks. The hospital stated **no clinical records, diagnostic reports, treatment notes, credit-card details or payment details** were involved, and clinical services run normally. It reported the incident to the PCPD and the Police.
 
-**Critical qualifier:** the hospital also stated that, at that stage, **no evidence showed the data had been downloaded, used, further accessed or published**. This is an *exposure-risk* case, not a confirmed exfiltration — a distinction that must drive the severity and notification language, and one that distinguishes it from HKICPA.
+**Critical qualifier:** the hospital also stated that, at that stage, **no evidence showed the data had been downloaded, used, further accessed or published**. This is an *exposure-risk* case, not a confirmed exfiltration（資料竊取） — a distinction that must drive the severity and notification language, and one that distinguishes it from HKICPA.
 
 The **Health Bureau suspended the hospital's eHealth connection on 1 December** as a precaution, noting the web portal has no direct connection to eHealth and no evidence eHealth was compromised. As at **9 December the suspension remains in place — "until further notice"** — making HKAH-SR the **longest-running eHealth suspension** of the November–December surge (QHMS: 3 days; Gleneagles: 7 days).
 
@@ -122,7 +122,7 @@ The **Health Bureau suspended the hospital's eHealth connection on 1 December** 
   - Demonstrable proof of portal ↔ eHealth isolation (data-flow diagrams, segmentation evidence)?
   - Remediation completed *and* verified — not just planned?
 - Every suspended day carries reputational cost ("the hospital is cut off") and clinical-workflow friction for patients whose records live in eHealth.
-- **Note the pattern:** the eHRO has now suspended *three* providers indefinitely (Adventist, Prince Philip Dental Hospital, Senior Citizen Home Safety Association) while restoring two quickly — the differentiator is demonstrable containment, not breach size.
+- **Note the pattern:** the eHRO has now suspended *three* providers indefinitely (Adventist, Prince Philip Dental Hospital, Senior Citizen Home Safety Association) while restoring two quickly — the differentiator is demonstrable containment（遏制／封鎖）, not breach size.
 
 ### Day 9 → Recovery
 - Submit the reconnection package; coordinate messaging on why the suspension lasted.
@@ -143,7 +143,7 @@ The **Health Bureau suspended the hospital's eHealth connection on 1 December** 
 
 ### The travel-identity twist: passport numbers change the response
 
-Under PDPO the hospital is the **data user** owing duties to the **data subjects** whose pre-admission records were exposed — a duty unchanged by the loss of passport numbers, but whose harm profile is not.
+Under PDPO the hospital is the **data user（資料使用者）** owing duties to the **data subjects（資料當事人）** whose pre-admission records were exposed — a duty unchanged by the loss of passport numbers, but whose harm profile is not.
 - HKID theft = domestic fraud risk. **Passport-number theft = cross-border identity risk**: document forgery, immigration impersonation, travel-booking fraud across jurisdictions.
 - The PDPO duty is unchanged, but the *harm profile* is not. The 1,244 should receive guidance that specifically addresses passport-related fraud — not generic "monitor your accounts" advice.
 - **Lesson:** when passport numbers are in scope, notification isn't "your data was exposed" — it's "your *travel identity* may be abused."
@@ -210,6 +210,35 @@ Under PDPO the hospital is the **data user** owing duties to the **data subjects
 
 ---
 
-### 中英詞彙 Glossary
+## 詞彙對照及釋義
 
-本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。
+| 英文術語 | 中文 | 信心分 | 來源 | 定義 |
+|---|---|---|---|---|
+| personal data | 個人資料 | L5 | 《個人資料（私隱）條例》第2條 | 可直接或間接辨識在世人士身分的資料。 |
+| data subject | 資料當事人 | L5 | 《個人資料（私隱）條例》 | 個人資料所關乎的當事人。 |
+| data user | 資料使用者 | L5 | 《個人資料（私隱）條例》 | 控制個人資料收集、持有、處理或使用的人。 |
+| unauthorised access | 未經授權存取 | L4 | 政府新聞公報用語 | 未獲授權而進入或查閱系統或資料。 |
+| access | 存取／查閱 | L4 | 業界通用 | 進入並讀取資料，但不必然取走資料。 |
+| exposure | 暴露風險／可能外洩 | L4 | PCPD 用語（「可能外洩」） | 資料處於可能被未獲授權者接觸的狀態。 |
+| exfiltration | 資料竊取 | L4 | 業界通用 | 資料被未獲授權者實際取走。 |
+| HKID | 香港身份證 | L5 | 官方用語 | 香港身份證明文件。 |
+| passport number | 護照號碼 | L5 | 官方用語 | 護照上的編號。 |
+| identity document number | 身份證明文件號碼 | L5 | 政府表格用語 | 身份證明文件上的編號。 |
+| digital forensics | 數碼法理鑑證 | L5 | 香港警務處 | 以科學方法檢驗數碼證據，以供調查及呈堂之用。 |
+| encryption | 加密 | L4 | 業界通用 | 以密碼演算法將資料轉換為不可讀形式。 |
+| tokenization | 代碼化 | L4 | 支付業界通用 | 以無意義代碼取代敏感資料，使原值不可還原。 |
+| multi-factor authentication (MFA) | 多重身份認證 | L5 | 數字政策辦公室（「智方便」） | 要求兩種或以上驗證因素的認證機制。 |
+| privileged access management (PAM) | 特權存取管理 | L4 | 業界通用 | 管理及監控特權帳戶存取的機制。 |
+| least privilege | 最小權限 | L4 | 業界通用 | 僅授予完成職務所需的最小權限。 |
+| network segmentation | 網絡分隔 | L4 | 業界通用 | 將網絡劃分為多個區段以限制橫向移動。 |
+| third-party risk | 第三方風險 | L3 | 自撰 | 因外判商或合作夥伴而產生的安全風險。 |
+| incident response | 事故應變 | L3 | 自撰 | 對安全事故的準備、偵測、應對與復原流程。 |
+| containment | 遏制／封鎖 | L3 | 自撰 | 隔離事故，阻止其進一步擴散。 |
+| eradication | 根除 | L3 | 自撰 | 移除事故成因及殘留。 |
+| recovery | 復原 | L3 | 自撰 | 恢復受影響系統並驗證其完整性。 |
+| threat vector / attack vector | 威脅途徑／攻擊途徑 | L3 | 自撰 | 攻擊者用以入侵系統的路徑或方法。 |
+| dwell time | 潛伏時間 | L3 | 自撰 | 攻擊者由入侵至被發現之間的潛伏時間。 |
+
+---
+
+完整中英對照及定義見 [glossary.md](../glossary.md)。
