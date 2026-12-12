@@ -35,6 +35,7 @@
 | EGL Tours | 東瀛遊 | L5 | 官方網站 | — |
 | SOGO | 崇光百貨 | L5 | 官方網站 | — |
 | Chow Sang Sang | 周生生 | L5 | 官方網站 | — |
+| Luk Fook | 六福珠寶（六福集團） | L5 | 官方網站（lukfook.com：六福珠寶、六福集團（國際）有限公司） | — |
 | MoneySmart | MoneySmart | L5 | 品牌登記名稱 | — |
 | Citybus | 城巴 | L5 | 官方網站 | — |
 | Hong Kong Science and Technology Parks (HKSTP) | 香港科技園公司 | L5 | 官方網站 | — |
