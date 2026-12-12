@@ -175,6 +175,28 @@ Across ten verify-then-commit passes, the errors followed a consistent taxonomy:
 | **Cross-border dimension** | Macau regulatory trigger missed entirely | Half the regulatory exposure invisible |
 | **Placeholder drift** | `/Users/username/...` on a Linux host | An agent "discovered" a problem that was its own placeholder |
 
+
+### 10.1 Rule Zero — verify the *direction*, not just the discrepancy
+
+When two files disagree, finding the disagreement is only half the work. **Before prescribing which side changes, verify the direction against a primary source.** Consistency is not correctness: two files can agree and both be wrong, and two files can disagree where the supposedly incorrect one is the verified brand name.
+
+**Worked example — the audit that drifted (10 Dec 2026).** A bilingual-glossary audit of this repo raised seven findings. Five were sound. Two prescribed a correction in the wrong direction:
+
+| Finding | Audit prescribed | Primary source said | Outcome |
+|---|---|---|---|
+| F1 — `一線通管家易` vs `管家易` | Change glossary → `管家易` | SCHSA's own site carries **一線通管家易®**; `管家易` is its *own* short form | Reversed — glossary kept the registered brand |
+| F6 — `香港港安醫院—司徒拔道` vs `（司徒拔道）` | Change playbook → parens | DH's Chinese release uses the **dash** | Reversed — glossary moved to the dash |
+
+Both prescriptions were internally consistent with the repo and would have passed a consistency check — and both would have replaced a verified form with an unverified one.
+
+**The meta-error, named:** the audit treated the **intel file as ground truth** and the glossary as the deviation. But the intel file is **Tier 2** (tracker- and media-derived, per §0.1), while the glossary's job is to hold the **registered** form. The tier discipline that governs fact claims governs nomenclature too — and it did not survive contact with a consistency check until a primary source was consulted.
+
+**Rule Zero, stated plainly:**
+
+> Before prescribing *which side* of a discrepancy changes, verify the direction against a primary source. Two files agreeing does not make them right; two files disagreeing does not make the minority wrong.
+
+This applies to the verifier as much as the author. In this project, the verify-gate has now caught precision drift at three levels: in drafts (§10 table), in structural edits (the orphaned `<tr>`), and in an **audit** (§10.1). The gate is not a stage of the pipeline; it is a property of every claim.
+
 **The lesson is not that drafts are unreliable. It is that precision drift is predictable** — and a two-operator pipeline (author + verifier) with an assert-before-write gate catches it. The same discipline applies in a board room: **verify the verb, the qualifier and the attribution before the number.**
 
 ---
