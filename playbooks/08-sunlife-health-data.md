@@ -13,7 +13,7 @@
 
 ## 0. Executive summary
 
-Sun Life Hong Kong identified on **30 November 2026** unauthorised access to one of its systems, and notified the PCPD on **1 December**. The incident is **limited to its life and health business** — MPF accounts and clients are not affected. Per PCPD preliminary information, **~110,000 customers** may be affected, in three distinct tiers:
+Sun Life Hong Kong identified on **30 November 2026** unauthorised access to **personal data** held in one of its systems, and notified the PCPD on **1 December**. The incident is **limited to its life and health business** — MPF accounts and clients are not affected. Per PCPD preliminary information, **~110,000 customers** may be affected, in three distinct tiers:
 
 - **~27,000 customers and insurance advisers:** names, email addresses, telephone numbers.
 - **~800 customers:** **health data — diagnosis details, dates and claim amounts** — plus a small number of customers' home addresses and bank account numbers.
@@ -78,14 +78,14 @@ No identity-card numbers appear in any published tier. Sun Life said it containe
 |----|-----------|-----------|-------|------------------|
 | H1 | **Compromised account on a policy-administration system** (stolen/phished credential) | **MEDIUM** | Targeted life/health system; tiered access pattern suggests an authenticated read path | No credential detail published |
 | H2 | **Application-layer vulnerability** (IDOR / broken authz on a customer or adviser portal) | MEDIUM | Tiered exposure consistent with object-level access flaws | No application-vulnerability detail published |
-| H3 | **Third-party / vendor compromise** (policy-admin platform, broker portal, health-claims processor) | MEDIUM | Insurers rely on vendor ecosystems; supplier-breach pattern across the Nov surge | No supplier named |
+| H3 | **Third-party risk** / vendor compromise (policy-admin platform, broker portal, health-claims processor) | MEDIUM | Insurers rely on vendor ecosystems; supplier-breach pattern across the Nov surge | No supplier named |
 | H4 | **Misconfigured data store / exposed database** | LOW–MED | Broad read access across tiers | "Contained" + normal services suggests contained access, not open exposure |
 
 **Training takeaway:** the tier structure is the forensic clue. If H1/H2, the attacker's *access path* determines which tier was touched. If H3, the vendor's scope is the blast radius. The key forensic question is **why the ~800 health records were reachable from the same system** as the policy records at all.
 
 ---
 
-## 3. Detect → Contain → Eradicate → Recover
+## 3. Incident response: Detect → Contain → Eradicate → Recover
 
 ### T+0 — Detection (30 Nov)
 - Unauthorised access identified on a life/health system. Declare incident; convene war room.
@@ -116,13 +116,15 @@ No identity-card numbers appear in any published tier. Sun Life said it containe
 
 | Obligation | Applies? | Notes |
 |---|---|---|
-| **PDPO (Cap 486)** DPP1/DPP2/DPP4 | ✅ | Health data is high-sensitivity; security safeguard duty engaged |
+| **PDPO (Cap 486)** DPP1/DPP2/DPP4 | ✅ | Security safeguard duty owed to **data subjects**; Sun Life is the **data user**; health data is high-sensitivity |
 | **PCPD breach notification + investigation** | ✅ Confirmed | Notified 1 Dec; investigation opened |
 | **Insurance Authority (IA)** | ⚠️ **Expected, not named** | Sun Life is an authorised insurer; GL20 cybersecurity expectations apply, but IA notification is not named in the sources reviewed |
 | **Police report** | ⚠️ **Not confirmed** | Not named in the sources reviewed |
 | **Mandatory-notification + fines proposal** | ⚠️ Prospective | Future-state timelines |
 
 ### The tiered-notification twist: granularity under PDPO
+
+Under PDPO, Sun Life is the **data user** owing notification duties to the **data subjects** whose policy and health data was involved — a duty that varies by tier, which is the core of the notification-granularity problem.
 - PDPO does not prescribe *how granular* notification must be — but data-subject expectations differ sharply by tier.
 - The ~800 health-record holders deserve **specific** guidance: what a health-data breach means (medical-identity fraud, insurance-claims abuse), not a generic "monitor your accounts" email.
 - The small bank/address subset (T3b) may need **financial-fraud-specific** guidance and credit-monitoring coordination.
@@ -144,7 +146,7 @@ No identity-card numbers appear in any published tier. Sun Life said it containe
 
 ### 5.3 IAM & access
 - MFA + PAM for admin and service accounts; no standing broad-read credentials.
-- Role-based access: an adviser should not read claims data; a claims processor should not read marketing and policy data.
+- **Least privilege** and role-based access: an adviser should not read claims data; a claims processor should not read marketing and policy data.
 
 ### 5.4 Supplier & vendor governance
 - Health-claims processors, broker portals, policy-admin platforms are all third-party surfaces. Extend supplier assurance with contractual security clauses and audit rights.
