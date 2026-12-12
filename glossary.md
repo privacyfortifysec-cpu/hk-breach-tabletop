@@ -149,6 +149,7 @@
 - **24/7 Fitness、OneDegree、MoneySmart**：品牌登記名稱，保留英文，不另譯。AEON 有登記中文名稱（AEON信貸財務（亞洲））。
 - **一線通管家易®**：長者安居協會的註冊服務品牌；官方網站亦用簡稱「管家易」。兩者指同一服務。
 - **香港港安醫院—司徒拔道**：政府新聞公報以破折號寫作，非括號。
+- **邊際權重排除**：若某術語在該 playbook 只出現一兩次、且不承載分析重點，可不收入該 playbook 的詞彙表（例如 Drill 07 未收 vishing、tokenization）。此為篩選慣例，非信心分問題。
 
 ## 7. Phase 2 規格 — Inline Gloss Convention
 
