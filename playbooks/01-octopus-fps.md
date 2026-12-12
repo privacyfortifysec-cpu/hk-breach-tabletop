@@ -5,7 +5,7 @@
 > **Type:** Tabletop exercise (post-incident war-gaming)
 > **Incident:** Octopus Cards Limited cyberattack — detected 27 Nov 2026, expanded disclosure 2 Dec 2026
 > **Scale:** ~600,000 FPS payee records · ~7,500 customers · ~22,000 merchants · ~700 identity-document copies
-> **Classification:** HIGH (personal data + payment-rail metadata + identity-document copies)
+> **Classification:** HIGH (personal data（個人資料） + payment-rail metadata + identity-document copies)
 > **Authored:** 7 Dec 2026
 > **Status:** Exercise material only — not an official account of the incident
 
@@ -13,7 +13,7 @@
 
 ## 0. Executive summary
 
-Octopus Cards Limited detected a cyberattack on the morning of 27 November 2026. The initial disclosure covered ~7,500 customers (names, photographs, some Automatic Add Value Service details) and ~22,000 merchants (contact persons' names, titles, emails, phone numbers). On 2 December the scope widened materially: attackers had unlawfully obtained — a confirmed **exfiltration**, not merely exposed data — ~600,000 **payee records** through Octopus's connection to the Faster Payment System (FPS), plus ~700 copies of identity documents submitted with Personalised Octopus applications.
+Octopus Cards Limited detected a cyberattack on the morning of 27 November 2026. The initial disclosure covered ~7,500 customers (names, photographs, some Automatic Add Value Service details) and ~22,000 merchants (contact persons' names, titles, emails, phone numbers). On 2 December the scope widened materially: attackers had unlawfully obtained — a confirmed **exfiltration（資料竊取）**, not merely exposed data — ~600,000 **payee records** through Octopus's connection to the Faster Payment System (FPS), plus ~700 copies of identity documents submitted with Personalised Octopus applications.
 
 Octopus stated no bank account numbers, credit card information, login details, passwords, or fund transfers were involved, and no customer financial loss had been identified. Wallet-to-bank transfers by mobile number may be temporarily affected for some customers.
 
@@ -82,20 +82,20 @@ Octopus stated no bank account numbers, credit card information, login details, 
 - **Decisions:** notify HKMA (SVF licensee) + PCPD + Police; begin forensic capture.
 
 ### T+0 → T+2h — Containment
-- Isolate affected systems; revoke/rotate credentials on suspected access paths.
-- Assess FPS connection — *decision fork:* full isolation vs. rate-limited continuation (systemic payment-rail impact vs. exposure).
+- Isolate affected systems; revoke/rotate credentials on suspected access（存取／查閱） paths.
+- Assess FPS connection — *decision fork:* full isolation vs. rate-limited continuation (systemic payment-rail impact vs. exposure（暴露風險／可能外洩）).
 - Suspend or throttle the affected functions; preserve logs (hashes + chain of custody).
 - Publish first customer-facing statement (27 Nov).
 
 ### T+2h → T+24h — Scope & forensics
 - Forensic imaging of affected hosts, DBs, API logs.
-- Map blast radius: which stores did the attacker touch? FPS payee dataset?
+- Map blast radius（影響範圍）: which stores did the attacker touch? FPS payee dataset?
 - Identify the ~700 identity-doc records as a distinct high-risk sub-population.
 
 ### T+24h → T+72h — Expanded scope (leading to 2 Dec disclosure)
 - Forensics confirm the FPS payee-record extraction (~600k) — materially larger than day-one assumptions.
 - **Decision fork:** when to widen public disclosure (Octopus widened 5 days after initial). Reassess PDPO notification scope in light of *payees ≠ customers*.
-- Containment continues on the wallet-to-bank transfer path.
+- Containment（遏制／封鎖） continues on the wallet-to-bank transfer path.
 
 ### T+72h → T+1 week — Recovery & comms
 - Restore services with hardened controls; verify no persistence.
@@ -117,7 +117,7 @@ Octopus stated no bank account numbers, credit card information, login details, 
 
 ### The notification twist: payees ≠ customers
 
-Under PDPO, Octopus remains the **data user** owing duties to the **data subjects** — including payees who never held an Octopus Wallet, a population that exceeds its customer base.
+Under PDPO, Octopus remains the **data user（資料使用者）** owing duties to the **data subjects（資料當事人）** — including payees who never held an Octopus Wallet, a population that exceeds its customer base.
 - The ~600,000 payee records may include people with **no Octopus Wallet** — i.e., non-customers.
 - Under PDPO, the "data user" (Octopus) still owes notification/response duties, but it may lack direct contact consent for many payees.
 - Practical response: layered notification — direct contact where possible, public notice + media + regulator-brokered coordination where not.
@@ -134,7 +134,7 @@ Under PDPO, Octopus remains the **data user** owing duties to the **data subject
 - The ~700 ID copies are the single highest-risk item. Controls that *should* exist:
   - Encrypt at rest with per-record keys; separate vault; strict access logging.
   - Auto-purge after identity verification (never retain "for convenience").
-  - Access only via break-glass + MFA + full audit trail.
+  - Access only via break-glass + MFA（多重身份認證） + full audit trail.
 
 ### 5.3 Payment-rail integration security
 - Tokenize/mask payee metadata wherever the FPS rail doesn't require the raw value.
@@ -142,14 +142,14 @@ Under PDPO, Octopus remains the **data user** owing duties to the **data subject
 - Rate limiting + volume anomaly alerting on bulk read paths.
 
 ### 5.4 IAM & segmentation
-- MFA + PAM for admin/service accounts; no standing broad-read credentials.
-- Network segmentation: isolate the FPS integration from customer/merchant systems.
-- Least-privilege on data-access roles; block cross-store lateral movement.
+- MFA + PAM（特權存取管理） for admin/service accounts; no standing broad-read credentials.
+- Network segmentation（網絡分隔）: isolate the FPS integration from customer/merchant systems.
+- Least-privilege（最小權限） on data-access roles; block cross-store lateral movement.
 
 ### 5.5 Detect & respond
-- SIEM/UEBA baselines for API read volumes (bulk extraction is loud — 600k rows).
+- SIEM（安全資訊及事件管理）/UEBA（用戶及實體行為分析） baselines for API read volumes (bulk extraction is loud — 600k rows).
 - Runbook rehearsals including the "scope expands on day 5" scenario.
-- Third-party risk assessment across the payment partner ecosystem.
+- Third-party risk（第三方風險） assessment across the payment partner ecosystem.
 
 ### CISSP domain map
 | Domain | Primary controls |
@@ -186,6 +186,34 @@ Under PDPO, Octopus remains the **data user** owing duties to the **data subject
 
 ---
 
-### 中英詞彙 Glossary
+## 詞彙對照及釋義
 
-本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。
+| 英文術語 | 中文 | 信心分 | 來源 | 定義 |
+|---|---|---|---|---|
+| personal data | 個人資料 | L5 | 《個人資料（私隱）條例》第2條 | 可直接或間接辨識在世人士身分的資料。 |
+| data subject | 資料當事人 | L5 | 《個人資料（私隱）條例》 | 個人資料所關乎的當事人。 |
+| data user | 資料使用者 | L5 | 《個人資料（私隱）條例》 | 控制個人資料收集、持有、處理或使用的人。 |
+| unauthorised access | 未經授權存取 | L4 | 政府新聞公報用語 | 未獲授權而進入或查閱系統或資料。 |
+| access | 存取／查閱 | L4 | 業界通用 | 進入並讀取資料，但不必然取走資料。 |
+| exposure | 暴露風險／可能外洩 | L4 | PCPD 用語（「可能外洩」） | 資料處於可能被未獲授權者接觸的狀態。 |
+| exfiltration | 資料竊取 | L4 | 業界通用 | 資料被未獲授權者實際取走。 |
+| HKID | 香港身份證 | L5 | 官方用語 | 香港身份證明文件。 |
+| encryption | 加密 | L4 | 業界通用 | 以密碼演算法將資料轉換為不可讀形式。 |
+| tokenization | 代碼化 | L4 | 支付業界通用 | 以無意義代碼取代敏感資料，使原值不可還原。 |
+| multi-factor authentication (MFA) | 多重身份認證 | L5 | 數字政策辦公室（「智方便」） | 要求兩種或以上驗證因素的認證機制。 |
+| privileged access management (PAM) | 特權存取管理 | L4 | 業界通用 | 管理及監控特權帳戶存取的機制。 |
+| least privilege | 最小權限 | L4 | 業界通用 | 僅授予完成職務所需的最小權限。 |
+| network segmentation | 網絡分隔 | L4 | 業界通用 | 將網絡劃分為多個區段以限制橫向移動。 |
+| third-party risk | 第三方風險 | L3 | 自撰 | 因外判商或合作夥伴而產生的安全風險。 |
+| incident response | 事故應變 | L3 | 自撰 | 對安全事故的準備、偵測、應對與復原流程。 |
+| containment | 遏制／封鎖 | L3 | 自撰 | 隔離事故，阻止其進一步擴散。 |
+| eradication | 根除 | L3 | 自撰 | 移除事故成因及殘留。 |
+| recovery | 復原 | L3 | 自撰 | 恢復受影響系統並驗證其完整性。 |
+| threat vector / attack vector | 威脅途徑／攻擊途徑 | L3 | 自撰 | 攻擊者用以入侵系統的路徑或方法。 |
+| blast radius | 影響範圍 | L3 | 自撰 | 單一事故所能波及的系統與資料範圍。 |
+| SIEM | 安全資訊及事件管理 | L4 | 業界通用 | 集中收集及分析安全事件資訊的系統。 |
+| UEBA | 用戶及實體行為分析 | L3 | 自撰 | 以行為分析偵測異常用戶及實體活動。 |
+
+---
+
+完整中英對照及定義見 [glossary.md](../glossary.md)。
