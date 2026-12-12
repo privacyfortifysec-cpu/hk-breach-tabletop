@@ -97,5 +97,18 @@ with tempfile.TemporaryDirectory() as d:
     rc, out = run("check", p)
     case("L3 without note warns", "warn" in out, out)
 
+with tempfile.TemporaryDirectory() as d:
+    # term present only in a heading -> not an orphan under the relaxed rule
+    body = BODY.replace("and the blast radius of the incident.", "## Blast Radius Considerations")
+    p = make(d, body=body)
+    rc, out = run("check", p)
+    case("heading-only term is not orphan", "orphan" not in out, out)
+
+with tempfile.TemporaryDirectory() as d:
+    body = BODY.replace("and the blast radius of the incident.", "Totally unrelated text.")
+    p = make(d, body=body)
+    rc, out = run("check", p)
+    case("truly absent term is orphan", rc == 1 and "orphan" in out, out)
+
 print(f"\n{PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)

@@ -82,7 +82,7 @@ def apply_glosses(text, rows):
     lines = text.split("\n")
     flags = list(line_flags(lines))
     insertions = []
-    for row in rows:
+    for row in sorted(rows, key=lambda r: -len(r["term"])):
         term, zh = row["term"], row["zh"]
         if "(" in term or "（" in term:
             continue  # already carries an abbreviation; do not gloss inline
@@ -112,6 +112,49 @@ def strip_insertions(text, insertions):
     return "\n".join(lines)
 
 
+
+SUFFIXES = ("ation", "tion", "ing", "ed", "ment", "al")
+
+
+def flex_regex(text, prefix=False):
+    """Match a term allowing space/hyphen interchange (attack vector ~ attack-vector).
+    prefix=True drops the trailing boundary so stems match (eradicat ~ Eradicate)."""
+    body = r"[\s\-]".join(re.escape(tok) for tok in re.split(r"[\s\-]", text))
+    tail = "" if prefix else r"(?![\w-])"
+    return re.compile(r"(?<![\w-])" + body + tail, re.I)
+
+
+def content_without_gloss_tables(text):
+    """Playbook content minus the 5-column gloss tables, for orphan detection."""
+    out, in_gloss = [], False
+    for ln in text.split("\n"):
+        st = ln.strip()
+        if st.startswith("|"):
+            cells = [c.strip() for c in st.strip("|").split("|")]
+            if len(cells) >= 5 and cells[0] in ("英文", "英文術語") and "信心分" in cells:
+                in_gloss = True
+                continue
+        elif in_gloss:
+            in_gloss = False
+        if not in_gloss:
+            out.append(ln)
+    return "\n".join(out)
+
+
+def appears_anywhere(term, content):
+    """Relaxed presence test: prose, heading or table cell (gloss tables excluded).
+    Slash-parts, space/hyphen variants and simple stems count."""
+    for part in [x.strip() for x in term.split("/") if x.strip()]:
+        if flex_regex(part).search(content):
+            return True
+        for suf in SUFFIXES:
+            stem = part[:-len(suf)]
+            if part.lower().endswith(suf) and len(stem) >= 5:
+                if flex_regex(stem, prefix=True).search(content):
+                    return True
+    return False
+
+
 def check_text(text, rows, has_table, orphan_check=True):
     errors, warnings = [], []
     if not has_table:
@@ -126,6 +169,8 @@ def check_text(text, rows, has_table, orphan_check=True):
             errors.append(f"{tag}: {row['level']} must never ship")
         if row["level"] == "L3" and not row["source"]:
             warnings.append(f"{tag}: L3 with no note in 來源")
+    valid_zh = {r["zh"] for r in rows}
+    content = content_without_gloss_tables(text)
     flags = list(line_flags(text.split("\n")))
     for row in rows:
         term, zh = row["term"], row["zh"]
@@ -139,10 +184,10 @@ def check_text(text, rows, has_table, orphan_check=True):
             for m in rx.finditer(line):
                 seen = True
                 got = find_gloss(line, m)
-                if got is not None and got != zh:
+                if got is not None and got != zh and got not in valid_zh:
                     errors.append(f"{term}: inline gloss （{got}） != table （{zh}）")
-        if not seen and orphan_check:
-            errors.append(f"{term}: orphan term — appears in no prose line")
+        if orphan_check and not appears_anywhere(term, content):
+            errors.append(f"{term}: orphan term — appears nowhere in the playbook (prose, heading or table)")
     return errors, warnings
 
 

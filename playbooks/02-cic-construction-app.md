@@ -3,7 +3,7 @@
 > **機構名稱 (Entity)：** 建造業議會（Construction Industry Council）
 
 > **Type:** Tabletop exercise (post-incident war-gaming)
-> **Incident:** CIC APP server unauthorised access — detected 27 Nov 2026, disclosed 28 Nov 2026
+> **Incident:** CIC APP server unauthorised access（未經授權存取） — detected 27 Nov 2026, disclosed 28 Nov 2026
 > **Scale:** ~500,000 registered construction workers (preliminary) — roughly 85% of the registered workforce
 > **Classification:** CRITICAL (mass identity-document numbers behind a single application)
 > **Authored:** 7 Dec 2026
@@ -13,7 +13,7 @@
 
 ## 0. Executive summary
 
-The Construction Industry Council (CIC) — a statutory body under the Construction Industry Council Ordinance (Cap. 587) — detected suspicious activity on the server of its **CIC APP** mobile application on 27 November 2026, and identified unauthorised access to personal data. Preliminary figures put **~500,000 registered construction workers** potentially affected — SCMP reporting characterised this as roughly **85% of the registered workforce**. Exposure includes **names, dates of birth, gender, telephone numbers and identity-document numbers**. No financial data was involved.
+The Construction Industry Council (CIC) — a statutory body under the Construction Industry Council Ordinance (Cap. 587) — detected suspicious activity on the server of its **CIC APP** mobile application on 27 November 2026, and identified unauthorised access to personal data（個人資料）. Preliminary figures put **~500,000 registered construction workers** potentially affected — SCMP reporting characterised this as roughly **85% of the registered workforce**. Exposure（暴露風險／可能外洩） includes **names, dates of birth, gender, telephone numbers and identity-document numbers**. No financial data was involved.
 
 The app was suspended and the incident reported to the Police.
 
@@ -87,8 +87,8 @@ The app was suspended and the incident reported to the Police.
 - Notify Police; establish whether PCPD notification is required and file it.
 
 ### T+2h → T+24h — Scope & forensics
-- Map blast radius: which datastore held the 500k worker records? Was it one DB?
-- Determine extraction volume vs. access-only (disclosure says "access to personal data" — forensic goal is to establish exfiltration vs. exposure).
+- Map blast radius（影響範圍）: which datastore held the 500k worker records? Was it one DB?
+- Determine extraction volume vs. access-only (disclosure says "access to personal data" — forensic goal is to establish exfiltration（資料竊取） vs. exposure).
 - Identify whether the worker records are segmented from CIC's other systems (training, registration, site-safety).
 
 ### T+24h → T+72h — Expanded scope & public disclosure (28 Nov)
@@ -118,34 +118,34 @@ The app was suspended and the incident reported to the Police.
 ### The scale twist: notifying 500,000 field workers
 - A construction workforce is mobile, shift-based, and not desk-bound — email is the wrong primary channel.
 - Practical response: layered notification — SMS where numbers are held (CIC holds telephone numbers per its own statement), site-level notices via contractors, public notice + media, and a dedicated helpline.
-- Under PDPO, CIC remains the data user owing the duty; but the *reach* problem is operational, not legal.
+- Under PDPO, CIC remains the data user（資料使用者） owing the duty; but the *reach* problem is operational, not legal.
 
 ---
 
 ## 5. Hardening & lessons
 
 ### 5.1 Identity-document minimization (the core lesson)
-- **Do you need to store the full HKID, or can it be tokenized/hashed after verification?** Registration law requires identity *verification*, not necessarily indefinite storage of the full number.
-- If full HKIDs must be retained: per-record encryption, dedicated vault, strict access logging, break-glass access only.
+- **Do you need to store the full HKID（香港身份證）, or can it be tokenized/hashed after verification?** Registration law requires identity *verification*, not necessarily indefinite storage of the full number.
+- If full HKIDs must be retained: per-record encryption（加密）, dedicated vault, strict access logging, break-glass access only.
 
 ### 5.2 Single-app concentration
 - One app server holding ~500k worker records = unacceptable blast radius.
 - Segment: registration data, training records, site-safety data should not co-locate on one accessible store.
-- Apply least privilege so the app server holds only what its functions need live.
+- Apply least privilege（最小權限） so the app server holds only what its functions need live.
 
 ### 5.3 Data retention (DPP2)
 - Workers who left the industry years ago — are they still in the live system? Apply retention schedules + auto-purge/archive.
 - Align retention to statutory record-keeping needs, not "we might need it someday."
 
 ### 5.4 Application & API security
-- Secure SDLC for the mobile app + backend; API authz testing (IDOR/BOLA), input validation, secret management.
+- Secure SDLC for the mobile app + backend; API authz testing (IDOR（不安全的直接物件引用）/BOLA), input validation, secret management.
 - mTLS + scoped tokens for any B2B/partner API surface.
 
 ### 5.5 Supplier & infrastructure governance
-- Third-party risk assessment for app developers/hosters; contractual security clauses + audit rights.
+- Third-party risk（第三方風險） assessment for app developers/hosters; contractual security clauses + audit rights.
 - Server hardening against DPO baseline ICT security policy; patch management; no exposed admin interfaces.
 
-### 5.6 Detect & respond
+### 5.6 Incident response (detect & respond)
 - Volume anomaly alerting on bulk read paths (500k rows is loud).
 - Runbook rehearsals for statutory-body incidents, including LegCo/media comms.
 
@@ -165,7 +165,7 @@ The app was suspended and the incident reported to the Police.
 
 ## 6. Tabletop decision forks (for the next session)
 
-1. **T+0 app suspension:** the app is a worker-facing registration/verification tool — how do you balance containment vs. operational continuity for 500k workers?
+1. **T+0 app suspension:** the app is a worker-facing registration/verification tool — how do you balance containment（遏制／封鎖） vs. operational continuity for 500k workers?
 2. **ID minimization:** could this breach have been non-critical if HKIDs were tokenized? Walk the legal constraint (Cap. 583 verification duty) vs. technical control.
 3. **Notification at 500k scale:** SMS + site notices + helpline — what's the fastest defensible reach within 72h?
 4. **Rebuild vs. patch:** do you restore the app or rebuild after a forensic finding of systemic weakness?
@@ -184,6 +184,29 @@ The app was suspended and the incident reported to the Police.
 
 ---
 
-### 中英詞彙 Glossary
+## 詞彙對照及釋義
 
-本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。
+| 英文術語 | 中文 | 信心分 | 來源 | 定義 |
+|---|---|---|---|---|
+| personal data | 個人資料 | L5 | 《個人資料（私隱）條例》第2條 | 可直接或間接辨識在世人士身分的資料。 |
+| data user | 資料使用者 | L5 | 《個人資料（私隱）條例》 | 控制個人資料收集、持有、處理或使用的人。 |
+| unauthorised access | 未經授權存取 | L4 | 政府新聞公報用語 | 未獲授權而進入或查閱系統或資料。 |
+| access | 存取／查閱 | L4 | 業界通用 | 進入並讀取資料，但不必然取走資料。 |
+| exposure | 暴露風險／可能外洩 | L4 | PCPD 用語（「可能外洩」） | 資料處於可能被未獲授權者接觸的狀態。 |
+| exfiltration | 資料竊取 | L4 | 業界通用 | 資料被未獲授權者實際取走。 |
+| HKID | 香港身份證 | L5 | 官方用語 | 香港身份證明文件。 |
+| encryption | 加密 | L4 | 業界通用 | 以密碼演算法將資料轉換為不可讀形式。 |
+| least privilege | 最小權限 | L4 | 業界通用 | 僅授予完成職務所需的最小權限。 |
+| third-party risk | 第三方風險 | L3 | 自撰 | 因外判商或合作夥伴而產生的安全風險。 |
+| blast radius | 影響範圍 | L3 | 自撰 | 單一事故所能波及的系統與資料範圍。 |
+| IDOR | 不安全的直接物件引用 | L3 | 自撰 | 應用程式授權缺陷，容許存取未獲授權的物件。 |
+| confidentiality / integrity / availability (CIA) | 保密性／完整性／可用性 | L4 | 業界通用 | 資訊安全三大要素。 |
+| incident response | 事故應變 | L3 | 自撰 | 對安全事故的準備、偵測、應對與復原流程。 |
+| containment | 遏制／封鎖 | L3 | 自撰 | 隔離事故，阻止其進一步擴散。 |
+| eradication | 根除 | L3 | 自撰 | 移除事故成因及殘留。 |
+| recovery | 復原 | L3 | 自撰 | 恢復受影響系統並驗證其完整性。 |
+| threat vector / attack vector | 威脅途徑／攻擊途徑 | L3 | 自撰 | 攻擊者用以入侵系統的路徑或方法。 |
+
+---
+
+完整中英對照及定義見 [glossary.md](../glossary.md)。
