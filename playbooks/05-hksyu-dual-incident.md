@@ -13,11 +13,11 @@
 
 ## 0. Executive summary
 
-Hong Kong Shue Yan University (HKSYU) discovered on **30 November 2026** that its **WebSIMS** student information system had suffered **unauthorised access**, with the **passwords of 227 users changed** and **personal data** exposed: student names, **partial HKID numbers**, correspondence addresses, student and emergency-contact telephone numbers, and departments of study. **On the same day**, the **research postgraduate admission system** was also attacked, exposing the names and contact details of **490 users**. No credit-card or similar financial data was involved.
+Hong Kong Shue Yan University (HKSYU) discovered on **30 November 2026** that its **WebSIMS** student information system had suffered **unauthorised access（未經授權存取）**, with the **passwords of 227 users changed** and **personal data（個人資料）** exposed: student names, **partial HKID（香港身份證） numbers**, correspondence addresses, student and emergency-contact telephone numbers, and departments of study. **On the same day**, the **research postgraduate admission system** was also attacked, exposing the names and contact details of **490 users**. No credit-card or similar financial data was involved.
 
 The university reported the matter publicly on **1 December**.
 
-**The defining complexity:** this is not "a breach" — it's **two intrusions, overlapping in time, discovered together**. The organisation's incident-response model, staffing, and forensic budget were built for *one* incident. Two simultaneous live intrusions mean duplicated triage, contested ownership of the same forensic resources, and an ordering decision: *which system do you investigate first when both are live?* That is an organisational problem, not a technical one.
+**The defining complexity:** this is not "a breach" — it's **two intrusions, overlapping in time, discovered together**. The organisation's incident-response（事故應變） model, staffing, and forensic budget were built for *one* incident. Two simultaneous live intrusions mean duplicated triage, contested ownership of the same forensic resources, and an ordering decision: *which system do you investigate first when both are live?* That is an organisational problem, not a technical one.
 
 ---
 
@@ -83,11 +83,11 @@ The university reported the matter publicly on **1 December**.
 
 ### T+0 — Detection (30 Nov, two discoveries)
 - WebSIMS anomaly discovered (mass password changes).
-- PG admission system anomaly discovered separately (data exposure).
+- PG admission system anomaly discovered separately (data exposure（暴露風險／可能外洩）).
 - **First decision of the incident:** one incident or two? The answer changes everything downstream.
 
 ### T+0 → T+2h — Triage under contention
-- **Immediate containment on both systems in parallel:**
+- **Immediate containment（遏制／封鎖） on both systems in parallel:**
   - WebSIMS: lock affected accounts, force resets, freeze writes to the identity store.
   - PG system: suspend the admission portal, rotate credentials.
 - **Resource allocation decision:** split the IR team into two tracks, or sequence them? (If one team, which system first?)
@@ -109,7 +109,7 @@ The university reported the matter publicly on **1 December**.
 
 ### T+72h → T+1 week — Recovery & comms
 - Restore both systems with hardened controls; verify no persistence in either.
-- Student helpline + specific guidance for the 227 on credential-stuffing risk.
+- Student helpline + specific guidance for the 227 on credential-stuffing（憑證填充） risk.
 - Post-incident review: did the single-incident IR model hold under dual load? What broke first?
 
 ---
@@ -126,7 +126,7 @@ The university reported the matter publicly on **1 December**.
 
 ### The dual-incident twist: notification granularity
 
-Under PDPO, the university is the **data user** owing notification duties to the **data subjects** across both systems — a duty that differs by population: the 227 with password changes versus the 490 with contact-data exposure.
+Under PDPO, the university is the **data user（資料使用者）** owing notification duties to the **data subjects（資料當事人）** across both systems — a duty that differs by population: the 227 with password changes versus the 490 with contact-data exposure.
 - Two systems, two populations, two risk profiles. A single combined notice risks **over-notifying** (the 490 PG applicants had no password exposure) or **under-explaining** (the 227 WebSIMS users need specific credential-stuffing guidance).
 - Best practice: one incident umbrella, **two tailored notifications**.
 
@@ -140,7 +140,7 @@ Under PDPO, the university is the **data user** owing notification duties to the
 
 ### 5.2 Identity-system integrity (WebSIMS)
 - Password-change **volume** should trip an alert immediately: mass writes to an identity store are a signature, not noise.
-- Enforce MFA on student accounts; monitor credential stuffing (rate-limit logins, breached-password checks).
+- Enforce MFA（多重身份認證） on student accounts; monitor credential stuffing (rate-limit logins, breached-password checks).
 - Partial ID numbers still identify when combined with name and contact data — minimize what student-facing systems retain.
 
 ### 5.3 Admissions-system security (PG)
@@ -149,7 +149,7 @@ Under PDPO, the university is the **data user** owing notification duties to the
 
 ### 5.4 Shared infrastructure & access
 - If both systems shared a platform or SSO (H3), one compromise becomes two breaches. Segment and isolate identity providers.
-- No shared admin credentials across systems; per-system MFA + PAM.
+- No shared admin credentials across systems; per-system MFA + PAM（特權存取管理）.
 
 ### 5.5 Detect & respond
 - UEBA on login anomalies: location, volume, password-change bursts.
@@ -191,6 +191,30 @@ Under PDPO, the university is the **data user** owing notification duties to the
 
 ---
 
-### 中英詞彙 Glossary
+## 詞彙對照及釋義
 
-本文件以英文為主，中文詞彙按**香港繁體中文**慣例（書面語）。完整中英對照見 [glossary.md](../glossary.md)。
+| 英文術語 | 中文 | 信心分 | 來源 | 定義 |
+|---|---|---|---|---|
+| personal data | 個人資料 | L5 | 《個人資料（私隱）條例》第2條 | 可直接或間接辨識在世人士身分的資料。 |
+| data subject | 資料當事人 | L5 | 《個人資料（私隱）條例》 | 個人資料所關乎的當事人。 |
+| data user | 資料使用者 | L5 | 《個人資料（私隱）條例》 | 控制個人資料收集、持有、處理或使用的人。 |
+| unauthorised access | 未經授權存取 | L4 | 政府新聞公報用語 | 未獲授權而進入或查閱系統或資料。 |
+| access | 存取／查閱 | L4 | 業界通用 | 進入並讀取資料，但不必然取走資料。 |
+| exposure | 暴露風險／可能外洩 | L4 | PCPD 用語（「可能外洩」） | 資料處於可能被未獲授權者接觸的狀態。 |
+| exfiltration | 資料竊取 | L4 | 業界通用 | 資料被未獲授權者實際取走。 |
+| confidentiality / integrity / availability (CIA) | 保密性／完整性／可用性 | L4 | 業界通用 | 資訊安全三大要素。 |
+| HKID | 香港身份證 | L5 | 官方用語 | 香港身份證明文件。 |
+| credential stuffing | 憑證填充 | L3 | 自撰 | 利用外洩憑證大量嘗試登入的攻擊。 |
+| phishing | 網絡釣魚 | L4 | 業界通用（HKCERT 亦用） | 偽冒機構發出訊息，誘騙受害人提供資料或開啟惡意連結。 |
+| multi-factor authentication (MFA) | 多重身份認證 | L5 | 數字政策辦公室（「智方便」） | 要求兩種或以上驗證因素的認證機制。 |
+| privileged access management (PAM) | 特權存取管理 | L4 | 業界通用 | 管理及監控特權帳戶存取的機制。 |
+| third-party risk | 第三方風險 | L3 | 自撰 | 因外判商或合作夥伴而產生的安全風險。 |
+| incident response | 事故應變 | L3 | 自撰 | 對安全事故的準備、偵測、應對與復原流程。 |
+| containment | 遏制／封鎖 | L3 | 自撰 | 隔離事故，阻止其進一步擴散。 |
+| eradication | 根除 | L3 | 自撰 | 移除事故成因及殘留。 |
+| recovery | 復原 | L3 | 自撰 | 恢復受影響系統並驗證其完整性。 |
+| threat vector / attack vector | 威脅途徑／攻擊途徑 | L3 | 自撰 | 攻擊者用以入侵系統的路徑或方法。 |
+
+---
+
+完整中英對照及定義見 [glossary.md](../glossary.md)。
