@@ -75,14 +75,14 @@ As a precaution the platform **suspended the affected servers** to protect users
 |----|-----------|-----------|-------|------------------|
 | H1 | **Server-level compromise** (unpatched host, exposed service, weak remote-access control) | **MEDIUM** | "Abnormal network activity on servers" + server suspension = infrastructure-level language | No infrastructure detail published |
 | H2 | **Web-application vulnerability** in the matching platform | MEDIUM | The volunteer-facing web platform is the obvious data source | Statement emphasised servers, not the web application |
-| H3 | **Third-party / hosting-provider compromise** | MEDIUM | Small NGO-platform teams commonly rely on managed hosting; supplier-breach pattern across the Nov surge | No supplier named |
+| H3 | **Third-party risk** / hosting-provider compromise | MEDIUM | Small NGO-platform teams commonly rely on managed hosting; supplier-breach pattern across the Nov surge | No supplier named |
 | H4 | **Credential-based access** (phished or shared admin account) | MEDIUM | Small teams often have flat access structures and shared accounts | No credential detail published |
 
 **Training takeaway:** H1 and H4 are the most likely for a resource-constrained NGO platform — and both point at the same root cause: **under-investment in baseline security**. The sector lesson isn't attacker sophistication; it's that civil-society platforms run on thin security budgets.
 
 ---
 
-## 3. Detect → Contain → Eradicate → Recover
+## 3. Incident response: Detect → Contain → Eradicate → Recover
 
 ### T+0 — Detection (30 Nov)
 - Abnormal network activity on servers detected. Declare incident; convene war room.
@@ -115,13 +115,15 @@ As a precaution the platform **suspended the affected servers** to protect users
 
 | Obligation | Applies? | Notes |
 |---|---|---|
-| **PDPO (Cap 486)** DPP1/DPP2/DPP4 | ✅ | Security safeguard duty; retention of volunteer data is a live DPP2 question |
+| **PDPO (Cap 486)** DPP1/DPP2/DPP4 | ✅ | Security safeguard duty owed to **data subjects**; Social Career is the **data user** and may also be a **data processor** for partner organisations; retention of volunteer data is a live DPP2 question |
 | **PCPD breach notification** | ⚠️ Expected, **not confirmed** in sources reviewed | Voluntary notification under current law |
 | **Police report** | ⚠️ Expected, **not confirmed** in sources reviewed | — |
 | **Sector regulator** | ⚠️ **None equivalent** — no HKMA/IA analogue for charities | Coordination is voluntary, not mandated |
 | **Mandatory-notification + fines proposal** | ⚠️ Prospective | Future-state timelines |
 
 ### The custodian twist: who is the "data user"?
+
+Under PDPO, Social Career is the **data user** for the volunteer data it holds directly, and may act as a **data processor** for the 1,900 partner organisations whose volunteers it matches — the distinction that determines who notifies whom and who owns the apology.
 - Under PDPO the **data user** is the entity that controls the collection, holding, processing or use of personal data. For volunteer data on Social Career's platform:
   - **Social Career** is clearly a data user for its own platform-registered volunteers.
   - Each of the **1,900 partner organisations** may *also* be a data user for *their* volunteers' data — holding independent PDPO duties for a breach on a system they do not control.
